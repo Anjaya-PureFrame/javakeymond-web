@@ -1,0 +1,285 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.banner
+{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg
+{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 3s ease;
+}
+
+.bg1{
+    opacity: 1;
+}
+
+.bg2{
+    opacity: 0;
+}
+
+.navbar 
+{
+    width: 85%;
+    margin: auto;
+    padding: 35px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+.navbar-main
+{
+    justify-content: flex-end;
+}
+
+.logo
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo-main
+{
+    position: absolute;
+    top: 35px;
+    left: -4%;
+}
+
+.logo-icon
+{
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.logo-text
+{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.about-content
+{
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    z-index: 2;
+    width: min(85%, 760px);
+    padding: 40px;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.58);
+    color: #ffffff;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.about-content h1
+{
+    margin-bottom: 18px;
+    font-size: clamp(30px, 5vw, 48px);
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.about-content p
+{
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.navbar ul li 
+{
+    list-style: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+.navbar ul li a 
+{
+    text-decoration: none;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.navbar ul li::after
+{
+    content: '';
+    height: 3px;
+    width: 0;
+    background: #ffffff;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    transition: 0.5s;
+
+} 
+.navbar ul li:hover::after
+{
+    width: 100%;
+
+}
+
+.navlinks
+{
+    display:flex;
+    gap:40px;
+}
+
+.nav-links li
+{
+    list-style:none;
+}
+
+.menu-btn
+{
+    width:35px;
+    height:30px;
+    display:none;
+    position:relative;
+    cursor:pointer;
+    z-index:1001;
+}
+
+.menu-btn span
+{
+    position:absolute;
+    width:100%;
+    height:3px;
+    background:white;
+    border-radius:10px;
+    transition:.35s ease;
+}
+
+.menu-btn span:nth-child(1)
+{
+    top:6px;
+}
+
+.menu-btn span:nth-child(2)
+{
+    bottom:6px;
+}
+
+.menu-btn.active span:nth-child(1)
+{
+    transform:translateY(4.5px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2)
+{
+    transform:translateY(-4.5px) rotate(-45deg);
+}
+
+.icon
+{
+    position: fixed;
+    top: -40px;
+    left: 35px;
+
+    width: 120px;
+    height: 120px;
+
+    background-image: url("../images/icon.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+background 
+{
+    background: #12bcff;
+    height: 100%;
+    width: 0;
+    border-radius: 25px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: 0.5s;
+}
+button:hover background 
+{
+    width:100% ;
+}
+button:hover 
+{
+    border:none
+}
+
+/* ===== HP UI ===== */
+
+@media (max-width:1024px)
+{
+
+    .navlinks
+    {
+        display:none;
+    }
+
+    .menu-btn
+    {
+        display:block;
+    }
+
+    .menu-btn{
+        display:block;
+        z-index:1001;
+    }
+
+    .nav-links{
+        position:fixed;
+        top:0;
+        right:-100%;
+        width:260px;
+        height:100vh;
+
+        background:rgba(0,0,0,.95);
+
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+
+        gap:35px;
+
+        transition:.35s ease;
+        z-index:1000;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+
+    .about-content
+    {
+        padding: 28px 22px;
+    }
+
+    .about-content p
+    {
+        font-size: 16px;
+    }
+
+}
