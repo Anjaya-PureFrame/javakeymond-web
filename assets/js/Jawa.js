@@ -38,3 +38,12 @@ if (menuBtn && navLinks) {
         menuBtn.setAttribute("aria-expanded", menuBtn.classList.contains("active"));
     });
 }
+
+if (window.AOS) {
+    AOS.init({
+        duration: 750,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 70
+    });
+}

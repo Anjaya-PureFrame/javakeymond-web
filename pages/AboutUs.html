@@ -2,41 +2,423 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Kenali Java Keymond Studio dan informasi di balik proyek kami.">
-    <title>About Us | Java Keymond Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keymond Studio - Studio Lore & Profile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" href="../assets/css/UI.css">
-    <link rel="preload" as="image" href="../assets/images/Background1.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep-night: #060913;      /* Biru malam sangat gelap */
+            --bg-metallic: #121826;        /* Biru gelap metalik */
+            --autumn-brown: #8C5635;       /* Coklat musim gugur */
+            --autumn-yellow: #F2A922;      /* Kuning musim gugur */
+            --autumn-orange: #D95927;      /* Orange musim gugur */
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --edge: clamp(20px, 5vw, 72px);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: var(--font-sans);
+        }
+
+        body {
+            background-color: var(--bg-deep-night);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .studio-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            width: 85%;
+            height: 68px;
+            margin: 0 auto;
+            padding: 0 var(--edge);
+            border-bottom: 1px solid rgba(140, 86, 53, 0.45);
+            background: rgba(6, 9, 19, 0.9);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links .nav-icon-item {
+            margin-left: -57px;
+        }
+
+        .nav-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 6px 14px;
+            gap: 10px;
+            color: var(--text-main);
+            background: transparent;
+            border: 0;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: transform 0.16s var(--ease-out), color 0.16s ease;
+        }
+
+        .nav-icon:hover {
+            color: var(--autumn-yellow);
+            transform: translateY(-1.5px);
+        }
+
+        .nav-icon:active {
+            transform: translateY(1px);
+        }
+
+        .nav-icon-label {
+            font-family: var(--font-mono);
+            font-size: 1.04rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-icon:focus-visible {
+            outline: 2px solid var(--autumn-yellow);
+            outline-offset: 3px;
+        }
+
+        /* Header Studio Lore */
+        .header-section {
+            border-left: 5px solid var(--autumn-orange);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+
+        .sub-tag {
+            color: var(--autumn-yellow);
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-title {
+            font-size: 2.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 5px 0 10px 0;
+        }
+
+        /* Grid Utama: Profil Founder (Kiri) & Misi Studio (Kanan) */
+        .lore-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .lore-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Kartu Character Sheet (Founder) */
+        .character-card {
+            background: var(--bg-metallic);
+            border: 1px solid var(--autumn-brown);
+            border-radius: 10px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .char-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--autumn-brown);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .char-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--autumn-yellow);
+            background-color: var(--bg-deep-night);
+        }
+
+        .char-role {
+            font-size: 0.8rem;
+            color: var(--autumn-orange);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .char-name {
+            font-size: 1.4rem;
+            margin: 2px 0;
+        }
+
+        /* Statistik Skill ala RPG */
+        .stat-group {
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .stat-bar-bg {
+            background: var(--bg-deep-night);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #1f2942;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--autumn-orange), var(--autumn-yellow));
+            border-radius: 4px;
+        }
+
+        /* Panel Studio Manifesto */
+        .manifesto-panel {
+            background: var(--bg-metallic);
+            border: 1px solid var(--autumn-brown);
+            border-radius: 10px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .manifesto-panel h2 {
+            color: var(--autumn-yellow);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0;
+        }
+
+        .manifesto-panel p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 3 Pilar Studio (Core Mechanics) */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .pillar-box {
+            background: rgba(6, 9, 19, 0.6);
+            border-left: 3px solid var(--autumn-orange);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .pillar-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .pillar-box p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Timeline / Patch Notes Perjalanan */
+        .timeline-section {
+            background: var(--bg-metallic);
+            border: 1px solid var(--autumn-brown);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--autumn-yellow);
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .milestone-item {
+            display: flex;
+            gap: 20px;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed rgba(140, 86, 53, 0.4);
+        }
+
+        .milestone-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .version-badge {
+            background: var(--autumn-brown);
+            color: var(--text-main);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            height: fit-content;
+            white-space: nowrap;
+        }
+    </style>
 </head>
 <body>
-    <div class="banner">
-        <div class="bg bg1" aria-hidden="true"></div>
-        <div class="bg bg2" aria-hidden="true"></div>
+    <nav class="navbar" aria-label="Navigasi utama" data-aos="fade-down">
+        <ul class="nav-links">
+            <li class="nav-icon-item">
+                <a class="nav-icon" href="Main.html" title="Kembali ke Home">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span class="nav-icon-label">HOME</span>
+                </a>
+            </li>
+        </ul>
 
-        <nav class="navbar" aria-label="Navigasi utama">
-            <a class="logo" href="Main.html">JAVA KEYMOND</a>
-            <ul class="nav-links">
-                <li><a href="GameMenu.html">PROJECT</a></li>
-                <li><a href="AboutUs.html" aria-current="page">About Us</a></li>
-                <li><a href="News.html">News</a></li>
-                <li><a href="Community.html">Community</a></li>
-            </ul>
-            <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
+        <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
 
-        <main class="about-content">
-            <h1>Tentang Java Keymond</h1>
-            <p>
-                Selamat datang di Java Keymond Studio. Halaman ini menjadi tempat
-                untuk mengenal studio kami, melihat game yang kami hadirkan, dan
-                mengikuti kabar terbaru dari proyek-proyek kami.
-            </p>
-        </main>
-    </div>
+    <main class="studio-container">
+        <!-- Judul Halaman -->
+        <header class="header-section" data-aos="fade-down">
+            <span class="sub-tag">Studio Lore &amp; Dossier</span>
+            <h1 class="header-title">About Keymond Studio</h1>
+        </header>
 
+        <!-- Grid Utama: Character Profile & Studio Manifesto -->
+        <div class="lore-grid">
+            <!-- Kartu Profil Founder (Gaya RPG Character Sheet) -->
+            <section class="character-card" data-aos="fade-up">
+                <div class="char-header">
+                    <!-- Menggunakan icon.png dari folder assets/images -->
+                    <img src="../assets/images/icon.png" alt="Keymond Avatar" class="char-avatar">
+                    <div>
+                        <div class="char-role">Lead Developer &amp; Founder</div>
+                        <h2 class="char-name">Java Keymond</h2>
+                        <small style="color: var(--text-muted);">Class: Full-Stack &amp; Game Enthusiast</small>
+                    </div>
+                </div>
+
+                <div class="stat-group">
+                    <div class="stat-label"><span>Web Architecture (HTML/CSS/JS)</span><span>90%</span></div>
+                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 90%;"></div></div>
+                </div>
+
+                <div class="stat-group">
+                    <div class="stat-label"><span>System &amp; API Integration</span><span>85%</span></div>
+                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 85%;"></div></div>
+                </div>
+
+                <div class="stat-group">
+                    <div class="stat-label"><span>UI/UX &amp; Creative Design</span><span>80%</span></div>
+                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 80%;"></div></div>
+                </div>
+
+                <div class="stat-group">
+                    <div class="stat-label"><span>Game Logic &amp; Prototyping</span><span>75%</span></div>
+                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 75%;"></div></div>
+                </div>
+            </section>
+
+            <!-- Cerita & Filosofi Studio -->
+            <section class="manifesto-panel" data-aos="fade-up" data-aos-delay="100">
+                <div>
+                    <h2>The Studio Vision</h2>
+                    <p>
+                        <strong>Keymond Studio</strong> adalah ruang kreatif independen yang menggabungkan presisi rekayasa perangkat lunak dengan estetika imersif ala studio game profesional. Kami percaya bahwa aplikasi utilitas sehari-hari—mulai dari pelacakan barang hingga pemantauan cuaca—layak dirancang dengan pengalaman visual yang memukau.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-box">
+                        <h3>01. Functional Craft</h3>
+                        <p>Membangun sistem web aktif yang memecahkan masalah nyata di dunia sekitar.</p>
+                    </div>
+                    <div class="pillar-box">
+                        <h3>02. Immersive UI</h3>
+                        <p>Mengubah antarmuka standar menjadi pengalaman interaktif layaknya menu game.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sejarah Perkembangan ala Patch Notes -->
+        <section class="timeline-section" data-aos="fade-up">
+            <h2 class="timeline-title">Development Milestones (Patch History)</h2>
+
+            <div class="milestone-item">
+                <span class="version-badge">v3.0 - Current</span>
+                <div>
+                    <strong>Keymond Studio Web Hub Launch</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.9rem; color: var(--text-muted);">
+                        Merombak portofolio pribadi menjadi ekosistem bergaya launcher game profesional dengan tema malam musim gugur.
+                    </p>
+                </div>
+            </div>
+
+            <div class="milestone-item">
+                <span class="version-badge">v2.0 - Live</span>
+                <div>
+                    <strong>Deployment IGC (Weather &amp; Earthquake System)</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.9rem; color: var(--text-muted);">
+                        Merilis sistem simulasi dan pemantauan data cuaca/gempa secara real-time di domain publik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="milestone-item">
+                <span class="version-badge">v1.0 - Live</span>
+                <div>
+                    <strong>Project: RECOVERY (Lost &amp; Found System)</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.9rem; color: var(--text-muted);">
+                        Membangun fondasi sistem investigasi dan pelacakan barang hilang berbasis web aktif.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="../assets/js/Jawa.js"></script>
 </body>
 </html>
