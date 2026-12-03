@@ -28,6 +28,75 @@ if (bg1 && bg2) {
     }, 8000);
 }
 
+const snowCanvas = document.querySelector(".snowfall");
+if (snowCanvas) {
+    const snowContext = snowCanvas.getContext("2d");
+
+    if (!snowContext) {
+        console.error("Canvas 2D context is unavailable; snowfall cannot be rendered.");
+    } else {
+        const snowBanner = snowCanvas.closest(".banner");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let snowWidth = 0;
+        let snowHeight = 0;
+        let snowScale = 1;
+        let snowflakes = [];
+
+        function resizeSnowfall() {
+            const bounds = snowBanner.getBoundingClientRect();
+            snowWidth = bounds.width;
+            snowHeight = bounds.height;
+            snowScale = Math.min(window.devicePixelRatio || 1, 2);
+
+            snowCanvas.width = Math.round(snowWidth * snowScale);
+            snowCanvas.height = Math.round(snowHeight * snowScale);
+            snowContext.setTransform(snowScale, 0, 0, snowScale, 0, 0);
+
+            const flakeCount = prefersReducedMotion
+                ? Math.min(70, Math.max(25, Math.round(snowWidth / 18)))
+                : Math.min(160, Math.max(60, Math.round(snowWidth / 8)));
+            snowflakes = Array.from({ length: flakeCount }, () => ({
+                x: Math.random() * snowWidth,
+                y: Math.random() * snowHeight,
+                radius: Math.random() * 1.6 + 1,
+                speed: prefersReducedMotion
+                    ? Math.random() * 0.35 + 0.15
+                    : Math.random() * 0.8 + 0.4,
+                drift: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.55 + 0.25,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function renderSnowfall() {
+            snowContext.clearRect(0, 0, snowWidth, snowHeight);
+
+            snowflakes.forEach((flake) => {
+                flake.x += flake.drift + Math.sin(flake.y * 0.01 + flake.phase) * 0.15;
+                flake.y += flake.speed;
+
+                if (flake.y > snowHeight + flake.radius) {
+                    flake.y = -flake.radius;
+                    flake.x = Math.random() * snowWidth;
+                }
+                if (flake.x < -flake.radius) flake.x = snowWidth + flake.radius;
+                if (flake.x > snowWidth + flake.radius) flake.x = -flake.radius;
+
+                snowContext.beginPath();
+                snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                snowContext.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                snowContext.fill();
+            });
+
+            requestAnimationFrame(renderSnowfall);
+        }
+
+        resizeSnowfall();
+        window.addEventListener("resize", resizeSnowfall);
+        renderSnowfall();
+    }
+}
+
 const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.querySelector(".nav-links");
 

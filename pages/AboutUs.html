@@ -12,8 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep-night: #060913;      /* Biru malam sangat gelap */
-            --bg-metallic: #121826;        /* Biru gelap metalik */
+            --bg-deep-night: #24262B;
+            --bg-metallic: #35383F;
+            --bg-panel-raised: #42464E;
             --autumn-brown: #8C5635;       /* Coklat musim gugur */
             --autumn-yellow: #F2A922;      /* Kuning musim gugur */
             --autumn-orange: #D95927;      /* Orange musim gugur */
@@ -45,9 +46,9 @@
             height: 68px;
             margin: 0 auto;
             padding: 0 var(--edge);
-            border-bottom: 1px solid rgba(140, 86, 53, 0.45);
-            background: rgba(6, 9, 19, 0.9);
-            backdrop-filter: blur(12px);
+            border-bottom: 0;
+            background: transparent;
+            backdrop-filter: none;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -68,23 +69,27 @@
             margin-left: -57px;
         }
 
-        .nav-icon {
+        .navbar .nav-links .nav-icon-item::after {
+            display: none;
+        }
+
+        .navbar .nav-links .nav-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-height: 40px;
             padding: 6px 14px;
             gap: 10px;
-            color: var(--text-main);
+            color: var(--text-muted);
             background: transparent;
             border: 0;
             font-size: 1.05rem;
             text-decoration: none;
-            transition: transform 0.16s var(--ease-out), color 0.16s ease;
+            transition: transform 0.16s var(--ease-out), color 0.2s ease;
         }
 
-        .nav-icon:hover {
-            color: var(--autumn-yellow);
+        .navbar .nav-links .nav-icon:hover {
+            color: #FFFFFF;
             transform: translateY(-1.5px);
         }
 
@@ -134,6 +139,34 @@
             margin-bottom: 40px;
         }
 
+        .character-card,
+        .manifesto-panel,
+        .timeline-section {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.32s var(--ease-out), box-shadow 0.32s ease;
+        }
+
+        .character-card:hover,
+        .manifesto-panel:hover,
+        .timeline-section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .character-card,
+            .manifesto-panel,
+            .timeline-section {
+                transition: none;
+            }
+
+            .character-card:hover,
+            .manifesto-panel:hover,
+            .timeline-section:hover {
+                transform: none;
+            }
+        }
+
         @media (max-width: 768px) {
             .lore-grid {
                 grid-template-columns: 1fr;
@@ -143,7 +176,6 @@
         /* Kartu Character Sheet (Founder) */
         .character-card {
             background: var(--bg-metallic);
-            border: 1px solid var(--autumn-brown);
             border-radius: 10px;
             padding: 25px;
             position: relative;
@@ -154,7 +186,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            border-bottom: 1px solid var(--autumn-brown);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             padding-bottom: 15px;
             margin-bottom: 20px;
         }
@@ -211,7 +243,6 @@
         /* Panel Studio Manifesto */
         .manifesto-panel {
             background: var(--bg-metallic);
-            border: 1px solid var(--autumn-brown);
             border-radius: 10px;
             padding: 30px;
             display: flex;
@@ -241,10 +272,9 @@
         }
 
         .pillar-box {
-            background: rgba(6, 9, 19, 0.6);
-            border-left: 3px solid var(--autumn-orange);
+            background: var(--bg-panel-raised);
             padding: 15px;
-            border-radius: 0 6px 6px 0;
+            border-radius: 8px;
         }
 
         .pillar-box h3 {
@@ -262,7 +292,6 @@
         /* Timeline / Patch Notes Perjalanan */
         .timeline-section {
             background: var(--bg-metallic);
-            border: 1px solid var(--autumn-brown);
             border-radius: 10px;
             padding: 25px;
         }
@@ -281,7 +310,7 @@
             gap: 20px;
             padding-bottom: 15px;
             margin-bottom: 15px;
-            border-bottom: 1px dashed rgba(140, 86, 53, 0.4);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
         }
 
         .milestone-item:last-child {
