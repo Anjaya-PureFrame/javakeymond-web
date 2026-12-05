@@ -8,6 +8,7 @@
   <!-- Link ke UI.css asli proyek Anda (agar style tombol Home asli tetap terbaca) -->
   <link rel="stylesheet" href="../assets/css/UI.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 
   <!-- Impor Font Tulisan Tangan (Handwriting) & Font UI Organik (Nunito & Open Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +21,7 @@
        Jika CSS tombol Home Anda sudah ada di ../assets/css/UI.css, biarkan saja.
        ========================================================================== */
     .home-btn-container-placeholder {
-      position: fixed;
+      position: absolute;
       top: 20px;
       left: 24px;
       z-index: 100;
@@ -116,6 +117,113 @@
       grid-template-columns: 365px 1fr;
       gap: 38px;
       align-items: start;
+    }
+
+    .lis-top-dashboard {
+      grid-column: 1 / -1;
+      position: relative;
+      background-color: var(--lis-paper-cream);
+      color: var(--lis-ink-brown);
+      border: 2.5px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      padding: 22px 32px;
+      margin: 20px auto 10px;
+      width: 100%;
+      max-width: 950px;
+      box-shadow: 0 12px 26px rgba(43, 38, 35, 0.28), 4px 5px 0px rgba(43, 38, 35, 0.15);
+      transform: translateY(-40%) rotate(0.8deg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .lis-top-dashboard::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 130px;
+      height: 30px;
+      background-color: rgba(255, 252, 235, 0.62);
+      border-left: 1.5px dashed rgba(43, 38, 35, 0.22);
+      border-right: 1.5px dashed rgba(43, 38, 35, 0.22);
+      box-shadow: 0 2px 5px rgba(43, 38, 35, 0.12);
+      transform: translateX(-50%) rotate(-1deg);
+      backdrop-filter: blur(1.5px);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .dashboard-counter-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .dashboard-stamp-icon {
+      font-size: 2rem;
+      background-color: var(--lis-sticky-yellow);
+      border: 2px solid var(--lis-ink-brown);
+      padding: 8px 14px;
+      border-radius: 18px 4px 16px 4px;
+      transform: rotate(-4deg);
+      box-shadow: 2px 2px 0px var(--lis-ink-brown);
+    }
+
+    .dashboard-info h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .dashboard-info p {
+      font-family: var(--lis-hand-font);
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--lis-ink-muted);
+    }
+
+    .dashboard-info span {
+      font-weight: 700;
+      color: var(--lis-accent-rust);
+    }
+
+    .dashboard-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background-color: #FFFFFF;
+      color: var(--lis-ink-brown);
+      font-family: var(--lis-hand-font);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 2px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(43, 38, 35, 0.12);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-chip:nth-child(odd) { transform: rotate(-1deg); }
+    .filter-chip:nth-child(even) { transform: rotate(1.2deg); }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background-color: var(--lis-sticky-yellow);
+      transform: rotate(-1.5deg) scale(1.05);
+      box-shadow: 0 5px 12px rgba(43, 38, 35, 0.2), 2px 2px 0px var(--lis-ink-brown);
+    }
+
+    .filter-chip:focus-visible {
+      outline: 2px solid var(--lis-accent-rust);
+      outline-offset: 3px;
     }
 
     @media (max-width: 920px) {
@@ -394,6 +502,14 @@
     }
 
     @media (max-width: 680px) {
+      .lis-top-dashboard {
+        justify-content: center;
+        padding: 20px;
+      }
+      .dashboard-counter-box,
+      .dashboard-filters {
+        justify-content: center;
+      }
       .paper-body-grid {
         grid-template-columns: 1fr;
       }
@@ -503,7 +619,7 @@
        1. TOMBOL HOME ASLI ANDA (JANGAN DIUBAH)
        Tempelkan struktur HTML tombol Home asli dari GameMenu.html Anda di sini.
        ======================================================================== -->
-  <div class="home-btn-container-placeholder">
+  <div class="home-btn-container-placeholder" data-aos="fade-down">
     <a href="Main.html" class="home-btn" title="Kembali ke Home">
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span class="home-btn-label">HOME</span>
@@ -518,7 +634,23 @@
   <!-- ========================================================================
        3. KONTAINER UTAMA GAME MENU (JURNAL & STICKY NOTE)
        ======================================================================== -->
-  <main class="lis-game-menu-wrapper">
+  <main class="lis-game-menu-wrapper" data-aos="fade-down">
+    <header class="lis-top-dashboard" aria-label="Dashboard Statistik Proyek">
+      <div class="dashboard-counter-box">
+        <div class="dashboard-stamp-icon" aria-hidden="true">🏆</div>
+        <div class="dashboard-info">
+          <h2>ARSIP PROYEK SELESAI</h2>
+          <p>Total: <span id="totalCompletedCount" aria-live="polite">4 Selesai</span> (<span id="activeFilterLabel">Semua Kategori</span>)</p>
+        </div>
+      </div>
+
+      <nav class="dashboard-filters" aria-label="Filter Kategori Proyek">
+        <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">🌟 Semua (4)</button>
+        <button type="button" class="filter-chip" data-filter="game" aria-pressed="false">🎮 Game (2)</button>
+        <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">💻 Web (1)</button>
+        <button type="button" class="filter-chip" data-filter="app" aria-pressed="false">📱 Aplikasi (1)</button>
+      </nav>
+    </header>
 
     <!-- KOLOM KIRI: Judul Arsip, Sticky Note Catatan Pemilihan & Daftar Bab -->
     <aside class="lis-left-column">
@@ -546,22 +678,22 @@
 
       <!-- Daftar Tombol Pilihan Menu Bab -->
       <nav class="lis-menu-list" aria-label="Daftar Bab Permainan">
-        <button type="button" class="lis-menu-btn active" data-chapter="autumn">
+        <button type="button" class="lis-menu-btn active" data-chapter="autumn" data-category="game">
           01. Senja Musim Gugur
           <small>Awal mula surat misterius di loker kayu</small>
         </button>
 
-        <button type="button" class="lis-menu-btn" data-chapter="morning">
+        <button type="button" class="lis-menu-btn" data-chapter="morning" data-category="game">
           02. Embun Pagi &amp; Kopi Hangat
           <small>Percakapan rahasia di bangku taman kota</small>
         </button>
 
-        <button type="button" class="lis-menu-btn" data-chapter="evening">
+        <button type="button" class="lis-menu-btn" data-chapter="evening" data-category="web">
           03. Bayangan Lampu Jalan
           <small>Mencari petunjuk yang hilang sebelum gelap</small>
         </button>
 
-        <button type="button" class="lis-menu-btn" data-chapter="night">
+        <button type="button" class="lis-menu-btn" data-chapter="night" data-category="app">
           04. Frekuensi Tengah Malam
           <small>Siaran radio tua dan pengakuan terakhir</small>
         </button>
@@ -696,6 +828,15 @@
 
     const menuButtons = document.querySelectorAll('.lis-menu-btn');
     const bodyEl = document.body;
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const activeFilterLabel = document.getElementById('activeFilterLabel');
+    const totalCompletedCount = document.getElementById('totalCompletedCount');
+    const filterLabels = {
+      all: 'Semua Kategori',
+      game: 'Kategori Game',
+      web: 'Kategori Web',
+      app: 'Kategori Aplikasi'
+    };
 
     menuButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -729,8 +870,44 @@
         checklistEl.innerHTML = data.checklist.map(item => `<li>${item}</li>`).join('');
       });
     });
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+        const label = filterLabels[filter];
+        if (label === undefined) {
+          throw new Error(`Unknown category filter: ${filter}`);
+        }
+
+        filterChips.forEach((filterChip) => {
+          const isActive = filterChip === chip;
+          filterChip.classList.toggle('active', isActive);
+          filterChip.setAttribute('aria-pressed', String(isActive));
+        });
+
+        let visibleCount = 0;
+        let firstVisibleButton = null;
+        menuButtons.forEach((btn) => {
+          const isVisible = filter === 'all' || btn.getAttribute('data-category') === filter;
+          btn.hidden = !isVisible;
+          if (isVisible) {
+            visibleCount++;
+            if (!firstVisibleButton) firstVisibleButton = btn;
+          }
+        });
+
+        activeFilterLabel.textContent = label;
+        totalCompletedCount.textContent = `${visibleCount} Selesai`;
+
+        const activeChapter = document.querySelector('.lis-menu-btn.active');
+        if (activeChapter && activeChapter.hidden && firstVisibleButton) {
+          firstVisibleButton.click();
+        }
+      });
+    });
   </script>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <!-- Script asli proyek Anda tetap disertakan -->
   <script src="../assets/js/Jawa.js"></script>
 </body>
