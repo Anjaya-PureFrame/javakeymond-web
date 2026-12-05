@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="../assets/css/cursor.css">
     <!-- Google Fonts: Nunito, Open Sans + Patrick Hand, Kalam, Caveat, Shadows Into Light -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +81,15 @@
             background-size: cover;
             background-position: center 100%;
             background-attachment: fixed;
+        }
+
+        .snowfall {
+            position: fixed;
+            inset: 0;
+            z-index: 16;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
         }
 
         /* Vignette Lembut & Film Grain Tipis */
@@ -220,6 +230,7 @@
 
     <!-- OVERLAY VIGNETTE & FILM GRAIN -->
     <div class="lis-atmosphere-overlay" data-aos="fade"></div>
+    <canvas class="snowfall" aria-hidden="true"></canvas>
 
     <!-- TOMBOL HOME -->
     <div class="home-btn-container-placeholder" data-aos="fade-down">

@@ -1,0 +1,35 @@
+@media (hover: hover) and (pointer: fine) {
+    body,
+    body * {
+        cursor: url("../images/cursor-pencil.svg") 4 27, auto !important;
+    }
+
+    a,
+    a *,
+    button,
+    button *,
+    [role="button"],
+    [role="button"] *,
+    select,
+    summary,
+    label,
+    label *,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input[type="checkbox"],
+    input[type="radio"] {
+        cursor: url("../images/cursor-spark.svg") 6 6, pointer !important;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    input[type="tel"],
+    textarea,
+    [contenteditable="true"] {
+        cursor: text !important;
+    }
+}

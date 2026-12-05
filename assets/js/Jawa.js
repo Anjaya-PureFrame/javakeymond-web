@@ -43,7 +43,9 @@ if (snowCanvas) {
         let snowflakes = [];
 
         function resizeSnowfall() {
-            const bounds = snowBanner.getBoundingClientRect();
+            const bounds = snowBanner
+                ? snowBanner.getBoundingClientRect()
+                : { width: window.innerWidth, height: window.innerHeight };
             snowWidth = bounds.width;
             snowHeight = bounds.height;
             snowScale = Math.min(window.devicePixelRatio || 1, 2);
