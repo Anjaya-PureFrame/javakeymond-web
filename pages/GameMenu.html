@@ -1,877 +1,737 @@
 <!DOCTYPE html>
-<html lang="id" data-type="software" data-radius="rounded" data-buttons="solid" data-motion="active">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="page-type" content="software">
-    <meta name="site-kind" content="gaming">
-    <meta name="theme-color" content="#060913">
-    <title>Keymond Studio — Interactive Game &amp; Project Launcher</title>
-    <meta name="description" content="Katalog interaktif proyek web, simulasi atmosfer IGC, dan pengembangan game dari Keymond Studio.">
-
-    <!-- External Dependencies (Original Preserved) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <link rel="stylesheet" href="../assets/css/UI.css">
-
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-        /* ==========================================================================
-           TASTESKILL 2.5 TOKENS — KEYMOND STUDIO AUTUMN-NIGHT PALETTE
-           ========================================================================== */
-        :root {
-            --bg-deep-night: #060913;      /* Biru malam sangat gelap */
-            --bg-metallic: #121826;        /* Biru gelap metalik */
-            --bg-elevated: #182032;        /* Panel aktif */
-            --autumn-brown: #8C5635;       /* Coklat musim gugur */
-            --autumn-yellow: #F2A922;      /* Kuning musim gugur */
-            --autumn-orange: #D95927;      /* Orange musim gugur */
-            --text-main: #F3F4F6;
-            --text-muted: #9CA3AF;
-
-            --edge: clamp(20px, 5vw, 72px);
-            --max-w: 1360px;
-            --radius: 10px;
-            --font-sans: 'Inter', sans-serif;
-            --font-display: var(--font-sans);
-            --font-mono: var(--font-sans);
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--bg-deep-night);
-            background-image:
-                radial-gradient(circle at 82% 14%, rgba(217, 89, 39, 0.11), transparent 40%),
-                radial-gradient(circle at 12% 85%, rgba(242, 169, 34, 0.06), transparent 35%),
-                linear-gradient(to right, rgba(140, 86, 53, 0.07) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(140, 86, 53, 0.07) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Rule 4: Equal Left & Right Content Edges */
-        .wrap {
-            width: 100%;
-            max-width: calc(var(--max-w) + (var(--edge) * 2));
-            margin-inline: auto;
-            padding-inline: var(--edge);
-        }
-
-        /* ==========================================================================
-           NAVIGATION BAR (Original Hooks Preserved + Equal Edge Alignment)
-           ========================================================================== */
-        .navbar {
-            height: 68px;
-            border-bottom: 0;
-            background: transparent;
-            backdrop-filter: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-inline: var(--edge);
-        }
-
-        .nav-links {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .navbar .nav-links .nav-icon-item {
-            margin-left: -57px;
-        }
-
-        .navbar .nav-links .nav-icon-item::after {
-            display: none;
-        }
-
-        .navbar .nav-links .nav-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 40px;
-            padding: 6px 14px;
-            gap: 10px;
-            color: var(--text-muted);
-            background: transparent;
-            border: 0;
-            font-size: 1.05rem;
-            text-decoration: none;
-            transition: transform 0.16s var(--ease-out), color 0.2s ease;
-        }
-
-        .navbar .nav-links .nav-icon:hover {
-            color: #FFFFFF;
-            transform: translateY(-1.5px);
-        }
-
-        .nav-icon:active {
-            transform: translateY(1px);
-        }
-
-        .nav-icon-label {
-            font-family: var(--font-mono);
-            font-size: 1.04rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-        }
-
-        .nav-icon:focus-visible {
-            outline: 2px solid var(--autumn-yellow);
-            outline-offset: 3px;
-        }
-
-        /* ==========================================================================
-           SCREEN 1: HERO LAUNCHER STAGE (100vh One-Section-Per-Screen)
-           ========================================================================== */
-        .launcher-container {
-            min-height: calc(100vh - 68px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-block: clamp(28px, 4vh, 52px);
-        }
-
-        /* Top Bar: Header Title + Category Filters */
-        .launcher-top-bar {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 28px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(140, 86, 53, 0.35);
-        }
-
-        .title-block {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .eyebrow-tag {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--autumn-yellow);
-        }
-
-        .header-title {
-            font-family: var(--font-display);
-            font-size: clamp(1.75rem, 2.6vw, 2.45rem);
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            border-left: 4px solid var(--autumn-orange);
-            padding-left: 14px;
-            margin: 0;
-            line-height: 1.1;
-            color: var(--text-main);
-        }
-
-        .hard-fact-line {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-            padding-left: 18px;
-        }
-        .hard-fact-line strong {
-            color: var(--autumn-yellow);
-        }
-
-        /* Category Filter Deck */
-        .category-filters {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--bg-metallic);
-            color: var(--text-muted);
-            border: 1px solid var(--autumn-brown);
-            padding: 9px 16px;
-            border-radius: var(--radius);
-            cursor: pointer;
-            font-family: var(--font-mono);
-            font-weight: 600;
-            font-size: 0.82rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition:
-                transform 0.16s var(--ease-out),
-                background-color 0.18s ease,
-                color 0.18s ease,
-                border-color 0.18s ease;
-        }
-
-        .filter-btn .count-badge {
-            background: rgba(140, 86, 53, 0.55);
-            color: var(--text-main);
-            padding: 2px 7px;
-            border-radius: var(--radius);
-            font-size: 0.72rem;
-            transition: background-color 0.18s ease;
-        }
-
-        .filter-btn:hover {
-            transform: translateY(-1.5px);
-            border-color: var(--autumn-yellow);
-            color: var(--text-main);
-        }
-
-        .filter-btn:active {
-            transform: translateY(1px);
-        }
-
-        .filter-btn.active {
-            background: var(--autumn-orange);
-            color: var(--text-main);
-            border-color: var(--autumn-yellow);
-            box-shadow: 0 6px 18px rgba(217, 89, 39, 0.28);
-        }
-
-        .filter-btn.active .count-badge {
-            background: rgba(6, 9, 19, 0.45);
-            color: var(--autumn-yellow);
-        }
-
-        /* ==========================================================================
-           ASYMMETRIC SPLIT DECK: FEATURED STAGE (LEFT) + CARTRIDGE RACK (RIGHT)
-           ========================================================================== */
-        .launcher-deck {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 28px;
-            align-items: stretch;
-        }
-
-        /* LEFT: Active Telemetry Stage (app-frame) */
-        .featured-stage {
-            background: var(--bg-metallic);
-            border: 1px solid var(--autumn-brown);
-            border-radius: var(--radius);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-            position: relative;
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-        }
-
-        /* Stage Visual Viewport (Never Empty: SVG Schematic + Image Layer) */
-        .stage-viewport {
-            position: relative;
-            height: 250px;
-            background-color: #090D1A;
-            overflow: hidden;
-            border-bottom: 1px solid rgba(140, 86, 53, 0.4);
-        }
-
-        /* Animated Pulsing Schematic inside Stage Viewport (Rule 5 & 7) */
-        .stage-schematic {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.85;
-        }
-
-        .pulse-path {
-            stroke-dasharray: 6 6;
-            animation: dataPulse 3s linear infinite;
-        }
-
-        @keyframes dataPulse {
-            to { stroke-dashoffset: -48; }
-        }
-
-        .stage-image-layer {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .stage-overlay-gradient {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, var(--bg-metallic) 4%, transparent 65%);
-            pointer-events: none;
-        }
-
-        .stage-body {
-            padding: 22px 24px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            flex: 1;
-            justify-content: space-between;
-        }
-
-        .stage-meta-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .stage-badge {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            background: rgba(217, 89, 39, 0.18);
-            border: 1px solid var(--autumn-orange);
-            color: var(--autumn-yellow);
-            border-radius: var(--radius);
-            font-weight: 700;
-        }
-
-        .stage-detail-tag {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            background: rgba(6, 9, 19, 0.6);
-            padding: 4px 9px;
-            border: 1px solid rgba(140, 86, 53, 0.35);
-            border-radius: var(--radius);
-        }
-
-        .stage-title {
-            font-family: var(--font-display);
-            font-size: clamp(1.35rem, 2vw, 1.75rem);
-            margin: 4px 0 6px;
-            color: var(--text-main);
-            line-height: 1.2;
-        }
-
-        .stage-desc {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-            margin: 0;
-        }
-
-        .stage-actions {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 16px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(140, 86, 53, 0.3);
-            flex-wrap: wrap;
-        }
-
-        .btn-launcher {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            background: var(--autumn-orange);
-            color: var(--text-main);
-            padding: 11px 20px;
-            text-decoration: none;
-            border-radius: var(--radius);
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 0.84rem;
-            letter-spacing: 0.04em;
-            border: 1px solid transparent;
-            transition:
-                transform 0.16s var(--ease-out),
-                background-color 0.18s ease,
-                color 0.18s ease,
-                box-shadow 0.18s ease;
-        }
-
-        .btn-launcher:hover {
-            background: var(--autumn-yellow);
-            color: var(--bg-deep-night);
-            transform: translateY(-1.5px);
-            box-shadow: 0 6px 16px rgba(242, 169, 34, 0.3);
-        }
-
-        .btn-launcher:active {
-            transform: translateY(1px);
-        }
-
-        /* RIGHT: Cartridge Rack (.game-grid) */
-        .game-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            justify-content: space-between;
-        }
-
-        /* Project cards use a restrained lift and image zoom on hover. */
-        .game-card {
-            background: var(--bg-metallic);
-            border-radius: var(--radius);
-            border: 1px solid var(--autumn-brown);
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            overflow: hidden;
-            cursor: pointer;
-            position: relative;
-            transition:
-                transform 0.32s var(--ease-out),
-                border-color 0.28s ease,
-                background-color 0.28s ease,
-                box-shadow 0.28s ease;
-        }
-
-        .game-card::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: transparent;
-            transition: background-color 0.2s ease;
-            z-index: 3;
-        }
-
-        .game-card:hover,
-        .game-card.is-selected {
-            background: var(--bg-elevated);
-            border-color: var(--autumn-yellow);
-            box-shadow: 0 10px 24px rgba(6, 9, 19, 0.65);
-        }
-
-        .game-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .game-card.is-selected::before,
-        .game-card:hover::before {
-            background: var(--autumn-orange);
-        }
-
-        .game-banner {
-            position: relative;
-            min-height: 136px;
-            background-color: #0A0F1D;
-            background-size: cover;
-            background-position: center;
-            overflow: hidden;
-            border-right: 1px solid rgba(140, 86, 53, 0.4);
-        }
-
-        /* Resilient SVG Ground so banner never renders empty even without local image files */
-        .banner-fallback-art {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .banner-photo {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            z-index: 1;
-            transition: transform 0.4s var(--ease-out);
-        }
-
-        .game-card:hover .banner-photo {
-            transform: scale(1.02);
-        }
-
-        .game-badge {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            z-index: 2;
-            background: rgba(6, 9, 19, 0.9);
-            padding: 3px 8px;
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            border-radius: var(--radius);
-            color: var(--autumn-yellow);
-            font-weight: 700;
-            text-transform: uppercase;
-            border: 1px solid var(--autumn-brown);
-        }
-
-        .game-info {
-            padding: 14px 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .game-title {
-            font-family: var(--font-display);
-            font-size: 1.08rem;
-            margin: 2px 0 4px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .game-desc {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            margin: 0;
-            line-height: 1.42;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .card-footer-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 6px;
-        }
-
-        .card-mini-action {
-            padding: 6px 12px;
-            font-size: 0.76rem;
-        }
-
-        /* ==========================================================================
-           FOOTER (Rule 1 & 9: Single-line credits & .example contact)
-           ========================================================================== */
-        .studio-footer {
-            border-top: 1px solid rgba(140, 86, 53, 0.35);
-            background: rgba(6, 9, 19, 0.95);
-            padding-block: 16px;
-            margin-top: auto;
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        /* ==========================================================================
-           RESPONSIVE BREAKPOINTS (1440, 1024, 768, 390)
-           ========================================================================== */
-        @media (max-width: 1024px) {
-            .launcher-deck {
-                grid-template-columns: 1fr;
-            }
-            .launcher-container {
-                min-height: auto;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .game-card {
-                grid-template-columns: 1fr;
-            }
-            .game-banner {
-                height: 140px;
-                border-right: none;
-                border-bottom: 1px solid rgba(140, 86, 53, 0.4);
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Keymond — Game Menu</title>
+
+  <!-- Link ke UI.css asli proyek Anda (agar style tombol Home asli tetap terbaca) -->
+  <link rel="stylesheet" href="../assets/css/UI.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
+
+  <!-- Impor Font Tulisan Tangan (Handwriting) & Font UI Organik (Nunito & Open Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:wght@400;600&family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. AREA TOMBOL HOME ASLI (JANGAN DIUBAH / TEMPEL CSS HOME ANDA DI SINI)
+       Jika CSS tombol Home Anda sudah ada di ../assets/css/UI.css, biarkan saja.
+       ========================================================================== */
+    .home-btn-container-placeholder {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      z-index: 100;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 6px 14px;
+      gap: 10px;
+      color: var(--lis-paper-cream);
+      background: rgba(43, 38, 35, 0.62);
+      border: 1px solid rgba(244, 241, 234, 0.35);
+      border-radius: 6px;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform 0.16s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .home-btn:hover {
+      color: #FFFFFF;
+      border-color: var(--lis-sticky-yellow);
+      transform: translateY(-1.5px);
+    }
+
+    .home-btn:focus-visible {
+      outline: 2px solid var(--lis-sticky-yellow);
+      outline-offset: 3px;
+    }
+
+    .home-btn-label {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       2. MODUL TEMA JURNAL INDIE (LIFE IS STRANGE STYLE) - GAME MENU
+       ========================================================================== */
+    :root {
+      --lis-paper-cream: #F4F1EA;
+      --lis-sticky-yellow: #FDF5C9;
+      --lis-ink-brown: #2B2623;
+      --lis-ink-muted: #5C524B;
+      --lis-accent-rust: #B85D3B;
+      --lis-tape-bg: rgba(255, 252, 235, 0.62);
+      --lis-hand-font: 'Patrick Hand', 'Kalam', cursive;
+      --lis-ui-font: 'Nunito', 'Open Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.lis-game-menu-body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #2B2623;
+      /* Menggunakan aset gambar dari folder proyek Anda */
+      background-image:
+        linear-gradient(135deg, rgba(43, 38, 35, 0.45), rgba(92, 62, 42, 0.35)),
+        url('../assets/images/bg-autumn.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--lis-ink-brown);
+      font-family: var(--lis-ui-font);
+      overflow-x: hidden;
+      transition: background-image 0.5s ease-in-out;
+    }
+
+    /* Efek Atmosfer: Vignette Lembut & Film Grain Tipis */
+    .lis-atmosphere-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none; /* Memastikan tombol Home dan menu tetap bisa diklik */
+      z-index: 4;
+      background:
+        radial-gradient(circle at center, transparent 50%, rgba(43, 38, 35, 0.52) 100%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(43, 38, 35, 0.03) 0, rgba(43, 38, 35, 0.03) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* Layout Utama Area Game Menu */
+    .lis-game-menu-wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 88px 24px 60px;
+      display: grid;
+      grid-template-columns: 365px 1fr;
+      gap: 38px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lis-game-menu-wrapper {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 80px;
+      }
+    }
+
+    /* Efek Selotip (Tape) Transparan di Bagian Atas Kertas & Sticky Note */
+    .game-description-paper::before,
+    .game-sticky-note::before {
+      content: "";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      width: 124px;
+      height: 32px;
+      background-color: var(--lis-tape-bg);
+      border-left: 1.5px dashed rgba(43, 38, 35, 0.22);
+      border-right: 1.5px dashed rgba(43, 38, 35, 0.22);
+      box-shadow: 0 2px 6px rgba(43, 38, 35, 0.14);
+      transform: translateX(-50%) rotate(2deg);
+      backdrop-filter: blur(1.5px);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Kolom Kiri: Panel Navigasi & Sticky Note Catatan Pemilihan */
+    .lis-left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Header Arsip Bergaya Label Sketsa */
+    .lis-archive-header {
+      background-color: var(--lis-paper-cream);
+      color: var(--lis-ink-brown);
+      padding: 18px 22px;
+      border: 2.5px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow:
+        0 8px 18px rgba(43, 38, 35, 0.24),
+        3px 4px 0px rgba(43, 38, 35, 0.14);
+      transform: rotate(-1.5deg);
+    }
+
+    .lis-archive-header h1 {
+      font-family: var(--lis-ui-font);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--lis-ink-brown);
+      margin: 0 0 4px 0;
+      letter-spacing: 0.6px;
+    }
+
+    .lis-archive-header span {
+      font-family: var(--lis-hand-font);
+      font-size: 1.12rem;
+      color: var(--lis-ink-muted);
+      display: block;
+    }
+
+    /* Sticky Note (Catatan Pemilihan di Bawah Judul Arsip) */
+    .game-sticky-note {
+      position: relative;
+      background-color: var(--lis-sticky-yellow);
+      color: var(--lis-ink-brown);
+      font-family: var(--lis-hand-font);
+      padding: 24px 22px 20px;
+      border: 2.5px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow:
+        0 10px 22px rgba(43, 38, 35, 0.25),
+        3px 5px 0px rgba(43, 38, 35, 0.15);
+      transform: rotate(-1.5deg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .game-sticky-note:hover {
+      transform: rotate(-0.5deg) translateY(-2px);
+      box-shadow:
+        0 14px 26px rgba(43, 38, 35, 0.3),
+        4px 6px 0px rgba(43, 38, 35, 0.18);
+    }
+
+    /* Garis putus-putus kasar di bagian dalam Sticky Note */
+    .game-sticky-note::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1.5px dashed rgba(43, 38, 35, 0.32);
+      border-radius: 245px 12px 215px 12px / 12px 215px 12px 245px;
+      pointer-events: none;
+    }
+
+    .sticky-note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed rgba(43, 38, 35, 0.4);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sticky-note-title {
+      font-family: var(--lis-hand-font);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--lis-ink-brown);
+      margin: 0;
+    }
+
+    .sticky-status-badge {
+      font-family: var(--lis-ui-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: var(--lis-ink-brown);
+      color: var(--lis-sticky-yellow);
+      padding: 3px 9px;
+      border-radius: 12px 3px 10px 4px;
+    }
+
+    .sticky-note-quote {
+      font-family: var(--lis-hand-font);
+      font-size: 1.2rem;
+      line-height: 1.48;
+      color: var(--lis-ink-brown);
+      margin: 0 0 12px 0;
+    }
+
+    .sticky-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--lis-hand-font);
+      font-size: 1.05rem;
+      color: var(--lis-ink-muted);
+      border-top: 1px dotted rgba(43, 38, 35, 0.35);
+      padding-top: 8px;
+    }
+
+    /* Daftar Tombol Pilihan Menu Bab */
+    .lis-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lis-menu-btn {
+      position: relative;
+      text-align: left;
+      background-color: var(--lis-paper-cream);
+      color: var(--lis-ink-brown);
+      font-family: var(--lis-ui-font);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 18px;
+      border: 2px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 0 6px 14px rgba(43, 38, 35, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lis-menu-btn:nth-child(odd) {
+      transform: rotate(-1.2deg);
+    }
+
+    .lis-menu-btn:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+
+    .lis-menu-btn:hover,
+    .lis-menu-btn.active {
+      background-color: var(--lis-sticky-yellow);
+      transform: rotate(-1.5deg) translateX(6px);
+      box-shadow:
+        0 8px 18px rgba(43, 38, 35, 0.26),
+        3px 4px 0px var(--lis-ink-brown);
+    }
+
+    .lis-menu-btn small {
+      display: block;
+      font-family: var(--lis-hand-font);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--lis-ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Kolom Kanan: Kolom Deskripsi Utama (Kertas Jurnal Krem Hangat) */
+    .game-description-paper {
+      position: relative;
+      background-color: var(--lis-paper-cream);
+      color: var(--lis-ink-brown);
+      font-family: var(--lis-hand-font);
+      line-height: 1.65;
+      padding: 38px 36px 32px;
+      border: 2.5px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+
+      /* Efek garis kertas buku harian tipis */
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(43, 38, 35, 0.08) 32px
+      );
+
+      /* Efek bayangan lembut agar terlihat menempel di atas layar */
+      box-shadow:
+        0 14px 30px rgba(43, 38, 35, 0.3),
+        5px 7px 0px rgba(43, 38, 35, 0.16);
+
+      /* Rotasi miring halus (-1.5deg) */
+      transform: rotate(-1.5deg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Garis putus-putus sketsa di bagian dalam kertas jurnal */
+    .game-description-paper::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed rgba(43, 38, 35, 0.32);
+      border-radius: 245px 12px 215px 12px / 12px 215px 12px 245px;
+      pointer-events: none;
+    }
+
+    /* Header di dalam kertas jurnal */
+    .paper-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lis-title-label {
+      display: inline-block;
+      color: var(--lis-ink-brown);
+      font-family: var(--lis-hand-font);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin: 0;
+      padding: 2px 10px 4px 0;
+      border-bottom: 2.5px dashed var(--lis-ink-brown);
+      transform: rotate(-1.5deg);
+    }
+
+    .paper-stamp {
+      font-family: var(--lis-ui-font);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--lis-accent-rust);
+      border: 2px solid var(--lis-accent-rust);
+      padding: 3px 10px;
+      border-radius: 8px 2px 8px 2px;
+      transform: rotate(4deg);
+    }
+
+    /* Layout Konten Jurnal (Teks + Polaroid) */
+    .paper-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 24px;
+      align-items: start;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .paper-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .paper-story-text p {
+      font-family: var(--lis-hand-font);
+      font-size: 1.28rem;
+      line-height: 1.62;
+      color: var(--lis-ink-brown);
+      margin: 0 0 14px 0;
+    }
+
+    /* Bingkai Foto Polaroid di dalam Kertas Jurnal */
+    .lis-polaroid-card {
+      background-color: #FFFFFF;
+      padding: 10px 10px 16px 10px;
+      border: 2px solid var(--lis-ink-brown);
+      border-radius: 4px 18px 4px 16px;
+      box-shadow: 0 8px 16px rgba(43, 38, 35, 0.22);
+      transform: rotate(2.5deg);
+      text-align: center;
+    }
+
+    .lis-polaroid-img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border: 1.5px solid var(--lis-ink-brown);
+      filter: sepia(0.22) contrast(1.05);
+      background-color: #D8CFC2;
+    }
+
+    .lis-polaroid-caption {
+      font-family: var(--lis-hand-font);
+      font-size: 1.08rem;
+      color: var(--lis-ink-brown);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* Daftar Checklist Coretan Pulpen */
+    .lis-sketch-checklist {
+      list-style: none;
+      padding: 12px 16px;
+      margin: 14px 0 22px 0;
+      background-color: rgba(253, 245, 201, 0.55);
+      border: 1.5px dashed var(--lis-ink-brown);
+      border-radius: 18px 4px 16px 4px;
+    }
+
+    .lis-sketch-checklist li {
+      font-family: var(--lis-hand-font);
+      font-size: 1.18rem;
+      color: var(--lis-ink-brown);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lis-sketch-checklist li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer Aksi di Bagian Bawah Kertas Jurnal */
+    .paper-action-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(43, 38, 35, 0.35);
+    }
+
+    .lis-play-btn {
+      background-color: var(--lis-ink-brown);
+      color: var(--lis-paper-cream);
+      font-family: var(--lis-ui-font);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 26px;
+      border: 2px solid var(--lis-ink-brown);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(43, 38, 35, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lis-play-btn:hover {
+      background-color: var(--lis-accent-rust);
+      border-color: var(--lis-ink-brown);
+      transform: rotate(-1.5deg) scale(1.03);
+    }
+
+    .paper-hand-note {
+      font-family: var(--lis-hand-font);
+      font-size: 1.12rem;
+      color: var(--lis-ink-muted);
+    }
+  </style>
 </head>
-<body>
-    <!-- plan: gaming | autumn-night | nav-mega | split-stage-launcher | footer-dark -->
-    <nav class="navbar" aria-label="Navigasi utama" data-aos="fade-down">
-        <ul class="nav-links">
-            <li class="nav-icon-item">
-                <a class="nav-icon" href="Main.html">
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    <span class="nav-icon-label">HOME</span>
-                </a>
-            </li>
-        </ul>
+<body class="lis-game-menu-body">
 
-        <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
-            <span></span>
-            <span></span>
+  <!-- ========================================================================
+       1. TOMBOL HOME ASLI ANDA (JANGAN DIUBAH)
+       Tempelkan struktur HTML tombol Home asli dari GameMenu.html Anda di sini.
+       ======================================================================== -->
+  <div class="home-btn-container-placeholder">
+    <a href="Main.html" class="home-btn" title="Kembali ke Home">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span class="home-btn-label">HOME</span>
+    </a>
+  </div>
+
+  <!-- ========================================================================
+       2. LAPISAN ATMOSFER INDIE (VIGNETTE & FILM GRAIN TIPIS)
+       ======================================================================== -->
+  <div class="lis-atmosphere-overlay"></div>
+
+  <!-- ========================================================================
+       3. KONTAINER UTAMA GAME MENU (JURNAL & STICKY NOTE)
+       ======================================================================== -->
+  <main class="lis-game-menu-wrapper">
+
+    <!-- KOLOM KIRI: Judul Arsip, Sticky Note Catatan Pemilihan & Daftar Bab -->
+    <aside class="lis-left-column">
+
+      <!-- Kartu Judul Arsip -->
+      <div class="lis-archive-header">
+        <h1>JAVA KEYMOND — ARSIP</h1>
+        <span>Catatan Perjalanan &amp; Memori Interaktif</span>
+      </div>
+
+      <!-- Sticky Note Kuning Lembut (Catatan Pemilihan) -->
+      <div class="game-sticky-note" id="stickyNoteCard">
+        <div class="sticky-note-header">
+          <h3 class="sticky-note-title">📌 Catatan Pemilihan</h3>
+          <span class="sticky-status-badge" id="stickyStatus">Bab 01 • Terbuka</span>
+        </div>
+        <p class="sticky-note-quote" id="stickyQuote">
+          "Angin musim gugur membawa kembali suara langkah kaki di lorong stasiun lama. Setiap keputusan kecil hari ini akan mengubah akhir cerita."
+        </p>
+        <div class="sticky-meta-row">
+          <span id="stickyChoices">✎ 4 Jejak Keputusan</span>
+          <span id="stickyLocation">📍 Stasiun Keymond</span>
+        </div>
+      </div>
+
+      <!-- Daftar Tombol Pilihan Menu Bab -->
+      <nav class="lis-menu-list" aria-label="Daftar Bab Permainan">
+        <button type="button" class="lis-menu-btn active" data-chapter="autumn">
+          01. Senja Musim Gugur
+          <small>Awal mula surat misterius di loker kayu</small>
         </button>
-    </nav>
 
-    <main class="launcher-container wrap">
-        <!-- Header & Category Filter Deck -->
-        <header class="launcher-top-bar" data-aos="fade-up">
-            <div class="title-block">
-                <span class="eyebrow-tag">   JAVA KEYMOND ARCHIVE</span>
-                <h1 class="header-title">Project Catalog &amp; Game Library</h1>
-                <p class="hard-fact-line">
-                    Explore our web, weather, and game projects.
-                </p>
-            </div>
+        <button type="button" class="lis-menu-btn" data-chapter="morning">
+          02. Embun Pagi &amp; Kopi Hangat
+          <small>Percakapan rahasia di bangku taman kota</small>
+        </button>
 
-            <!-- Tombol Filter Kategori dengan Counter -->
-            <div class="category-filters" role="tablist" aria-label="Filter kategori proyek">
-                <button type="button" class="filter-btn active" onclick="filterCategory('all', this)">
-                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All Projects <span class="count-badge">3</span>
-                </button>
-                <button type="button" class="filter-btn" onclick="filterCategory('web', this)">
-                    <i class="fa-solid fa-globe" aria-hidden="true"></i> Web Projects <span class="count-badge">1</span>
-                </button>
-                <button type="button" class="filter-btn" onclick="filterCategory('game', this)">
-                    <i class="fa-solid fa-gamepad" aria-hidden="true"></i> Game Projects <span class="count-badge">1</span>
-                </button>
-                <button type="button" class="filter-btn" onclick="filterCategory('apps', this)">
-                    <i class="fa-solid fa-cloud" aria-hidden="true"></i> Applications <span class="count-badge">1</span>
-                </button>
-            </div>
-        </header>
+        <button type="button" class="lis-menu-btn" data-chapter="evening">
+          03. Bayangan Lampu Jalan
+          <small>Mencari petunjuk yang hilang sebelum gelap</small>
+        </button>
 
-        <!-- Asymmetric Split Stage: Active Telemetry Inspector (Left) + Cartridge List (Right) -->
-        <div class="launcher-deck" data-aos="fade-up" data-aos-delay="100">
-            <!-- LEFT: Featured Live Telemetry Deck -->
-            <section class="featured-stage" aria-live="polite" aria-label="Pratinjau Proyek Aktif">
-                <div class="stage-viewport">
-                    <!-- Animated SVG Telemetry Schematic (Always renders + pulses) -->
-                    <svg class="stage-schematic" viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect width="600" height="260" fill="#080C18"/>
-                        <circle cx="480" cy="130" r="78" stroke="#8C5635" stroke-width="1.2" stroke-dasharray="4 4"/>
-                        <circle cx="480" cy="130" r="46" stroke="#D95927" stroke-width="1.5"/>
-                        <path d="M 40 190 L 160 110 L 270 155 L 390 75 L 480 130" stroke="#F2A922" stroke-width="2" class="pulse-path"/>
-                        <line x1="0" y1="65" x2="600" y2="65" stroke="#1E293B" stroke-width="1"/>
-                        <line x1="0" y1="195" x2="600" y2="195" stroke="#1E293B" stroke-width="1"/>
-                    </svg>
+        <button type="button" class="lis-menu-btn" data-chapter="night">
+          04. Frekuensi Tengah Malam
+          <small>Siaran radio tua dan pengakuan terakhir</small>
+        </button>
+      </nav>
 
-                    <!-- Original Local Image Layer -->
-                    <div class="stage-image-layer" id="stageBanner" style="background-image: url('../assets/images/mainpage1.jpg');"></div>
-                    <div class="stage-overlay-gradient"></div>
-                </div>
+    </aside>
 
-                <div class="stage-body">
-                    <div>
-                        <div class="stage-meta-row">
-                            <span class="stage-badge" id="stageBadge"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Web Project</span>
-                            <span class="stage-detail-tag" id="stageDetail">Real-time lost &amp; found tracker</span>
-                        </div>
-                        <h2 class="stage-title" id="stageTitle">Project: RECOVERY (Lost &amp; Found)</h2>
-                        <p class="stage-desc" id="stageDesc">
-                            Sistem investigasi digital real-time untuk melacak dan mengamankan barang hilang dengan antarmuka web interaktif.
-                        </p>
-                    </div>
+    <!-- KOLOM KANAN: Lembaran Kertas Jurnal Deskripsi Utama -->
+    <section class="game-description-paper" id="journalPaperCard">
 
-                    <div class="stage-actions">
-                        <a href="URL_DOMAIN_KAMU_DI_SINI" target="_blank" rel="noopener noreferrer" class="btn-launcher" id="stageActionBtn">
-                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span id="stageActionText">LAUNCH APP</span>
-                        </a>
-                    </div>
-                </div>
-            </section>
+      <div class="paper-top-meta">
+        <h2 class="lis-title-label" id="paperTitle">Bab 1: Senja Musim Gugur</h2>
+        <span class="paper-stamp" id="paperStamp">MEMORI #01</span>
+      </div>
 
-            <!-- RIGHT: Cartridge Rack (Daftar Kartu Proyek) -->
-            <div class="game-grid">
-                <!-- Project 1: Web Project (Lost & Found) -->
-                <article
-                    class="game-card is-selected"
-                    data-category="web"
-                    data-detail="Real-time lost &amp; found tracker"
-                    data-badge-icon="fa-folder-open"
-                    data-badge-label="Web Project"
-                    data-title="Project: RECOVERY (Lost & Found)"
-                    data-desc="Sistem investigasi digital real-time untuk melacak dan mengamankan barang hilang dengan antarmuka web interaktif."
-                    data-image="../assets/images/mainpage1.jpg"
-                    data-url="URL_DOMAIN_KAMU_DI_SINI"
-                    data-btn-icon="fa-arrow-up-right-from-square"
-                    data-btn-text="LAUNCH APP"
-                    onclick="selectProjectCard(this)"
-                    onmouseenter="selectProjectCard(this)">
-                    <div class="game-banner">
-                        <!-- SVG fallback ground guarantees visual presence -->
-                        <svg class="banner-fallback-art" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
-                            <rect width="200" height="160" fill="#0B1120"/>
-                            <path d="M0 120 L70 65 L130 95 L200 35" stroke="#D95927" stroke-width="2" fill="none"/>
-                            <circle cx="130" cy="95" r="18" stroke="#F2A922" stroke-width="1.2" fill="none"/>
-                        </svg>
-                        <div class="banner-photo" style="background-image: url('../assets/images/mainpage1.jpg');"></div>
-                        <span class="game-badge"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Web Project</span>
-                    </div>
-                    <div class="game-info">
-                        <div>
-                            <h2 class="game-title">Project: RECOVERY (Lost &amp; Found)</h2>
-                            <p class="game-desc">Sistem investigasi digital real-time untuk melacak dan mengamankan barang hilang dengan antarmuka web interaktif.</p>
-                        </div>
-                        <div class="card-footer-row">
-                            <a href="URL_DOMAIN_KAMU_DI_SINI" target="_blank" rel="noopener noreferrer" class="btn-launcher card-mini-action" onclick="event.stopPropagation()">
-                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> LAUNCH APP
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 2: Applications (Weather System) -->
-                <article
-                    class="game-card"
-                    data-category="apps"
-                    data-detail="Weather and earthquake information"
-                    data-badge-icon="fa-cloud"
-                    data-badge-label="Application"
-                    data-title="Informasi Gempa & Cuaca - IGC (Weather System)"
-                    data-desc="Simulasi cuaca atmosfer langsung yang memproses data klimatologi secara akurat dan dinamis."
-                    data-image="../assets/images/mainpage2.jpg"
-                    data-url="https://igc.javakeymond.my.id"
-                    data-btn-icon="fa-cloud-sun"
-                    data-btn-text="RUN SIMULATION"
-                    onclick="selectProjectCard(this)"
-                    onmouseenter="selectProjectCard(this)">
-                    <div class="game-banner">
-                        <svg class="banner-fallback-art" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
-                            <rect width="200" height="160" fill="#0B1324"/>
-                            <circle cx="100" cy="80" r="45" stroke="#F2A922" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
-                            <circle cx="100" cy="80" r="22" stroke="#D95927" stroke-width="1.5" fill="none"/>
-                        </svg>
-                        <div class="banner-photo" style="background-image: url('../assets/images/mainpage2.jpg');"></div>
-                        <span class="game-badge"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Application</span>
-                    </div>
-                    <div class="game-info">
-                        <div>
-                            <h2 class="game-title">Informasi Gempa &amp; Cuaca - IGC (Weather System)</h2>
-                            <p class="game-desc">Simulasi cuaca atmosfer langsung yang memproses data klimatologi secara akurat dan dinamis.</p>
-                        </div>
-                        <div class="card-footer-row">
-                            <a href="https://igc.javakeymond.my.id" target="_blank" rel="noopener noreferrer" class="btn-launcher card-mini-action" onclick="event.stopPropagation()">
-                                <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> RUN SIMULATION
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 3: Game Project -->
-                <article
-                    class="game-card"
-                    data-category="game"
-                    data-detail="Interactive game project"
-                    data-badge-icon="fa-gamepad"
-                    data-badge-label="Game Project"
-                    data-title="Project: [Nama Game Kamu]"
-                    data-desc="Proyek pengembangan game interaktif dengan mekanik seru dan aset visual mandiri."
-                    data-image="../assets/images/mainpage3.jpg"
-                    data-url="#"
-                    data-btn-icon="fa-play"
-                    data-btn-text="PLAY DEMO"
-                    onclick="selectProjectCard(this)"
-                    onmouseenter="selectProjectCard(this)">
-                    <div class="game-banner">
-                        <svg class="banner-fallback-art" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
-                            <rect width="200" height="160" fill="#120E1E"/>
-                            <polygon points="100,28 155,125 45,125" stroke="#F2A922" stroke-width="1.5" fill="none"/>
-                            <line x1="20" y1="125" x2="180" y2="125" stroke="#D95927" stroke-width="1.5"/>
-                        </svg>
-                        <div class="banner-photo" style="background-image: url('../assets/images/mainpage3.jpg');"></div>
-                        <span class="game-badge"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Game Project</span>
-                    </div>
-                    <div class="game-info">
-                        <div>
-                            <h2 class="game-title">Project: [Nama Game Kamu]</h2>
-                            <p class="game-desc">Proyek pengembangan game interaktif dengan mekanik seru dan aset visual mandiri.</p>
-                        </div>
-                        <div class="card-footer-row">
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-launcher card-mini-action" onclick="event.stopPropagation()">
-                                <i class="fa-solid fa-play" aria-hidden="true"></i> PLAY DEMO
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
+      <div class="paper-body-grid">
+        <div class="paper-story-text">
+          <p id="paperDesc1">
+            Sore itu langit berwarna jingga keemasan saat kamu membuka kembali buku jurnal yang tertinggal di bangku kayu dekat peron. Di sela-sela halamannya, terselip secarik foto lama dengan tulisan tangan yang hampir pudar.
+          </p>
+          <p id="paperDesc2">
+            Di bab pembuka ini, kamu harus menelusuri jejak pengirim pesan, berbicara dengan penjaga toko buku tua, dan menentukan apakah rahasia tersebut harus disimpan atau diungkap kepada sahabatmu.
+          </p>
         </div>
-    </main>
 
-    <!-- Single-line credit & safe .example contact per tasteskill House Rules 1 & 9 -->
-    <footer class="studio-footer">
-        <div class="wrap footer-inner">
-            <span>© 2026 Keymond Studio · Pasuruan District · studio@keymond.example</span>
-            <span>Font: Inter · Icons: Font Awesome 7.1</span>
+        <!-- Foto Polaroid Kecil -->
+        <div class="lis-polaroid-card">
+          <img src="../assets/images/mainpage1.jpg" alt="Cuplikan Bab" class="lis-polaroid-img" id="polaroidImg" onerror="this.style.background='#D8CFC2'">
+          <span class="lis-polaroid-caption" id="polaroidCaption">Oktober — Peron Lama</span>
         </div>
-    </footer>
+      </div>
 
-    <script>
-        // Update Left Featured Telemetry Deck when a cartridge card is hovered or clicked
-        function selectProjectCard(cardEl) {
-            if (!cardEl) return;
+      <!-- Checklist Sketsa Pulpen -->
+      <ul class="lis-sketch-checklist" id="paperChecklist">
+        <li>☑ Temukan kunci loker di ruang arsip sekolah</li>
+        <li>☑ Periksa foto polaroid di balik sampul jurnal</li>
+        <li>☐ Tentukan pilihan dialog bersama Aruna di jembatan</li>
+      </ul>
 
-            document.querySelectorAll('.game-card').forEach(c => c.classList.remove('is-selected'));
-            cardEl.classList.add('is-selected');
+      <!-- Tombol Mulai & Catatan Kaki -->
+      <div class="paper-action-footer">
+        <span class="paper-hand-note" id="paperFootnote">~ Ditulis dengan tinta cokelat • Simpan otomatis aktif</span>
+        <button type="button" class="lis-play-btn" id="startChapterBtn">▶ Mulai Bab Ini</button>
+      </div>
 
-            document.getElementById('stageDetail').textContent = cardEl.dataset.detail;
-            document.getElementById('stageTitle').textContent = cardEl.dataset.title;
-            document.getElementById('stageDesc').textContent = cardEl.dataset.desc;
-            document.getElementById('stageBanner').style.backgroundImage = `url('${cardEl.dataset.image}')`;
+    </section>
 
-            const stageBadge = document.getElementById('stageBadge');
-            stageBadge.innerHTML = `<i class="fa-solid ${cardEl.dataset.badgeIcon}" aria-hidden="true"></i> ${cardEl.dataset.badgeLabel}`;
+  </main>
 
-            const actionBtn = document.getElementById('stageActionBtn');
-            actionBtn.href = cardEl.dataset.url;
-            actionBtn.innerHTML = `<i class="fa-solid ${cardEl.dataset.btnIcon}" aria-hidden="true"></i> <span>${cardEl.dataset.btnText}</span>`;
-        }
+  <!-- ========================================================================
+       4. LOGIKA JAVASCRIPT INTERAKSI MENU & PERGANTIAN BAB
+       ======================================================================== -->
+  <script>
+    const chaptersData = {
+      autumn: {
+        bgImage: "../assets/images/bg-autumn.png",
+        stickyStatus: "Bab 01 • Terbuka",
+        stickyQuote: "\"Angin musim gugur membawa kembali suara langkah kaki di lorong stasiun lama. Setiap keputusan kecil hari ini akan mengubah akhir cerita.\"",
+        stickyChoices: "✎ 4 Jejak Keputusan",
+        stickyLocation: "📍 Stasiun Keymond",
+        paperTitle: "Bab 1: Senja Musim Gugur",
+        paperStamp: "MEMORI #01",
+        paperDesc1: "Sore itu langit berwarna jingga keemasan saat kamu membuka kembali buku jurnal yang tertinggal di bangku kayu dekat peron. Di sela-sela halamannya, terselip secarik foto lama dengan tulisan tangan yang hampir pudar.",
+        paperDesc2: "Di bab pembuka ini, kamu harus menelusuri jejak pengirim pesan, berbicara dengan penjaga toko buku tua, dan menentukan apakah rahasia tersebut harus disimpan atau diungkap kepada sahabatmu.",
+        polaroidImg: "../assets/images/mainpage1.jpg",
+        polaroidCaption: "Oktober — Peron Lama",
+        checklist: [
+          "☑ Temukan kunci loker di ruang arsip sekolah",
+          "☑ Periksa foto polaroid di balik sampul jurnal",
+          "☐ Tentukan pilihan dialog bersama Aruna di jembatan"
+        ],
+        footnote: "~ Ditulis saat daun berguguran • Simpan otomatis aktif"
+      },
+      morning: {
+        bgImage: "../assets/images/bg-morning.png",
+        stickyStatus: "Bab 02 • Terbuka",
+        stickyQuote: "\"Cahaya pagi menembus jendela kaca kedai kopi. Kadang kebenaran justru terdengar paling jelas dalam obrolan yang tampak biasa.\"",
+        stickyChoices: "✎ 5 Jejak Keputusan",
+        stickyLocation: "📍 Kedai Kopi Lentera",
+        paperTitle: "Bab 2: Embun Pagi & Kopi Hangat",
+        paperStamp: "MEMORI #02",
+        paperDesc1: "Embun pagi masih menempel di kaca jendela ketika kamu menemukan petunjuk kedua di balik struk pembelian kopi. Seseorang telah menuliskan koordinat pertemuan menggunakan pena bertinta cokelat.",
+        paperDesc2: "Susun potongan petunjuk dari warga sekitar, dengarkan kaset rekaman yang kamu temukan kemarin sore, dan pilih siapa yang layak kamu percayai.",
+        polaroidImg: "../assets/images/mainpage2.jpg",
+        polaroidCaption: "07:15 — Sudut Kedai",
+        checklist: [
+          "☑ Dengarkan kaset pita #02 di pemutar musik tua",
+          "☐ Bandingkan tulisan tangan pada surat dan buku tamu",
+          "☐ Temui saksi mata di taman sebelum pukul sembilan"
+        ],
+        footnote: "~ Aroma kopi & kertas basah • 2 cabang cerita tersedia"
+      },
+      evening: {
+        bgImage: "../assets/images/bg-evening.png",
+        stickyStatus: "Bab 03 • Terbuka",
+        stickyQuote: "\"Lampu jalan mulai menyala satu per satu. Bayangan memanjang di trotoar, mengingatkan bahwa waktu kita tidak banyak lagi.\"",
+        stickyChoices: "✎ 6 Jejak Keputusan",
+        stickyLocation: "📍 Menara Air Tua",
+        paperTitle: "Bab 3: Bayangan Lampu Jalan",
+        paperStamp: "MEMORI #03",
+        paperDesc1: "Menjelang malam, langkahmu membawamu menuju kawasan menara air di tepi kota. Di dinding bata yang terkelupas, terdapat mural sketsa yang persis sama dengan gambar di halaman terakhir jurnalmu.",
+        paperDesc2: "Keputusan yang kamu ambil di bab sebelumnya akan menentukan siapa yang datang membantumu membuka pintu ruang bawah tanah.",
+        polaroidImg: "../assets/images/mainpage3.jpg",
+        polaroidCaption: "Senja — Menara Air",
+        checklist: [
+          "☑ Pecahkan teka-teki simbol pada sketsa mural",
+          "☐ Gunakan senter untuk memeriksa celah tangga kayu",
+          "☐ Putuskan untuk memanggil bantuan atau masuk sendiri"
+        ],
+        footnote: "~ Jangan lupa periksa halaman balik jurnal • Bab Krusial"
+      },
+      night: {
+        bgImage: "../assets/images/bg-night.png",
+        stickyStatus: "Bab 04 • Klimaks",
+        stickyQuote: "\"Hanya ada suara derau radio di tengah malam dan detak jam dinding. Semua catatan yang kita kumpulkan bermuara di ruangan ini.\"",
+        stickyChoices: "✎ Pilihan Akhir",
+        stickyLocation: "📍 Studio Radio Keymond",
+        paperTitle: "Bab 4: Frekuensi Tengah Malam",
+        paperStamp: "MEMORI #04",
+        paperDesc1: "Jarum jam menunjukkan pukul dua belas tepat ketika pemancar radio tua di loteng kembali menyala. Suara dari masa lalu akhirnya menjawab seluruh pertanyaan yang tertulis di buku catatanmu.",
+        paperDesc2: "Inilah lembar terakhir dari perjalananmu di Java Keymond. Pilih kalimat penutup yang akan disiarkan ke seluruh kota.",
+        polaroidImg: "../assets/images/Background1.jpg",
+        polaroidCaption: "00:00 — Frekuensi 98.4 FM",
+        checklist: [
+          "☐ Satukan keempat potongan foto polaroid di meja siaran",
+          "☐ Putar rekaman pengakuan atau hapus selamanya",
+          "☐ Tulis halaman terakhir di buku jurnal Java Keymond"
+        ],
+        footnote: "~ Akhir dari buku catatan • Setiap pilihan meninggalkan jejak"
+      }
+    };
 
-        // Category Filter with automatic stage sync
-        function filterCategory(category, btnEl) {
-            const cards = document.querySelectorAll('.game-card');
-            const buttons = document.querySelectorAll('.filter-btn');
+    const menuButtons = document.querySelectorAll('.lis-menu-btn');
+    const bodyEl = document.body;
 
-            buttons.forEach(btn => btn.classList.remove('active'));
-            if (btnEl) {
-                btnEl.classList.add('active');
-            } else if (typeof event !== 'undefined' && event.currentTarget) {
-                event.currentTarget.classList.add('active');
-            }
+    menuButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        menuButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-            let firstVisibleCard = null;
+        const key = btn.getAttribute('data-chapter');
+        const data = chaptersData[key];
+        if (!data) return;
 
-            cards.forEach(card => {
-                const match = (category === 'all' || card.dataset.category === category);
-                card.style.display = match ? 'grid' : 'none';
-                if (match && !firstVisibleCard) {
-                    firstVisibleCard = card;
-                }
-            });
+        // Perbarui Background sesuai aset proyek Anda
+        bodyEl.style.backgroundImage = `linear-gradient(135deg, rgba(43, 38, 35, 0.45), rgba(92, 62, 42, 0.35)), url('${data.bgImage}')`;
 
-            if (firstVisibleCard) {
-                selectProjectCard(firstVisibleCard);
-            }
-        }
+        // Perbarui Sticky Note Catatan Pemilihan
+        document.getElementById('stickyStatus').textContent = data.stickyStatus;
+        document.getElementById('stickyQuote').textContent = data.stickyQuote;
+        document.getElementById('stickyChoices').textContent = data.stickyChoices;
+        document.getElementById('stickyLocation').textContent = data.stickyLocation;
 
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="../assets/js/Jawa.js"></script>
+        // Perbarui Kertas Jurnal Utama
+        document.getElementById('paperTitle').textContent = data.paperTitle;
+        document.getElementById('paperStamp').textContent = data.paperStamp;
+        document.getElementById('paperDesc1').textContent = data.paperDesc1;
+        document.getElementById('paperDesc2').textContent = data.paperDesc2;
+        document.getElementById('polaroidImg').src = data.polaroidImg;
+        document.getElementById('polaroidCaption').textContent = data.polaroidCaption;
+        document.getElementById('paperFootnote').textContent = data.footnote;
+
+        // Perbarui Checklist
+        const checklistEl = document.getElementById('paperChecklist');
+        checklistEl.innerHTML = data.checklist.map(item => `<li>${item}</li>`).join('');
+      });
+    });
+  </script>
+
+  <!-- Script asli proyek Anda tetap disertakan -->
+  <script src="../assets/js/Jawa.js"></script>
 </body>
 </html>
