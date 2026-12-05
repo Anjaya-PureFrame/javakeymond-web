@@ -81,18 +81,14 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: #2B2623;
-      /* Menggunakan aset gambar dari folder proyek Anda */
-      background-image:
-        linear-gradient(135deg, rgba(43, 38, 35, 0.45), rgba(92, 62, 42, 0.35)),
-        url('../assets/images/bg-autumn.png');
+      background-color: #F2A75F;
+      background-image: linear-gradient(170deg, #3B304E 0%, #805060 38%, #C9684F 72%, #F2A75F 100%);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       color: var(--lis-ink-brown);
       font-family: var(--lis-ui-font);
       overflow-x: hidden;
-      transition: background-image 0.5s ease-in-out;
     }
 
     /* Efek Atmosfer: Vignette Lembut & Film Grain Tipis */
@@ -749,7 +745,6 @@
   <script>
     const chaptersData = {
       autumn: {
-        bgImage: "../assets/images/bg-autumn.png",
         stickyStatus: "Bab 01 • Terbuka",
         stickyQuote: "\"Angin musim gugur membawa kembali suara langkah kaki di lorong stasiun lama. Setiap keputusan kecil hari ini akan mengubah akhir cerita.\"",
         stickyChoices: "✎ 4 Jejak Keputusan",
@@ -768,7 +763,6 @@
         footnote: "~ Ditulis saat daun berguguran • Simpan otomatis aktif"
       },
       morning: {
-        bgImage: "../assets/images/bg-morning.png",
         stickyStatus: "Bab 02 • Terbuka",
         stickyQuote: "\"Cahaya pagi menembus jendela kaca kedai kopi. Kadang kebenaran justru terdengar paling jelas dalam obrolan yang tampak biasa.\"",
         stickyChoices: "✎ 5 Jejak Keputusan",
@@ -787,7 +781,6 @@
         footnote: "~ Aroma kopi & kertas basah • 2 cabang cerita tersedia"
       },
       evening: {
-        bgImage: "../assets/images/bg-evening.png",
         stickyStatus: "Bab 03 • Terbuka",
         stickyQuote: "\"Lampu jalan mulai menyala satu per satu. Bayangan memanjang di trotoar, mengingatkan bahwa waktu kita tidak banyak lagi.\"",
         stickyChoices: "✎ 6 Jejak Keputusan",
@@ -806,7 +799,6 @@
         footnote: "~ Jangan lupa periksa halaman balik jurnal • Bab Krusial"
       },
       night: {
-        bgImage: "../assets/images/bg-night.png",
         stickyStatus: "Bab 04 • Klimaks",
         stickyQuote: "\"Hanya ada suara derau radio di tengah malam dan detak jam dinding. Semua catatan yang kita kumpulkan bermuara di ruangan ini.\"",
         stickyChoices: "✎ Pilihan Akhir",
@@ -827,7 +819,6 @@
     };
 
     const menuButtons = document.querySelectorAll('.lis-menu-btn');
-    const bodyEl = document.body;
     const filterChips = document.querySelectorAll('.filter-chip');
     const activeFilterLabel = document.getElementById('activeFilterLabel');
     const totalCompletedCount = document.getElementById('totalCompletedCount');
@@ -846,9 +837,6 @@
         const key = btn.getAttribute('data-chapter');
         const data = chaptersData[key];
         if (!data) return;
-
-        // Perbarui Background sesuai aset proyek Anda
-        bodyEl.style.backgroundImage = `linear-gradient(135deg, rgba(43, 38, 35, 0.45), rgba(92, 62, 42, 0.35)), url('${data.bgImage}')`;
 
         // Perbarui Sticky Note Catatan Pemilihan
         document.getElementById('stickyStatus').textContent = data.stickyStatus;
