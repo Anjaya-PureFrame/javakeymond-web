@@ -1089,6 +1089,13 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
   color: #2B2623;
 }
 
+.jk-contact-signature {
+  margin: 22px 0 0;
+  color: rgba(244, 241, 234, 0.76);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
 .jk-home-footer {
   display: flex;
   min-height: 84px;
