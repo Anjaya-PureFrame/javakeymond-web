@@ -758,7 +758,7 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
 .jk-certificate-card {
   display: flex;
   min-width: 0;
-  min-height: 330px;
+  min-height: 420px;
   flex-direction: column;
   align-items: flex-start;
   padding: 24px;
@@ -794,18 +794,29 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
   outline-offset: 4px;
 }
 
-.jk-certificate-mark {
-  display: grid;
-  width: 48px;
-  height: 56px;
-  margin-bottom: 24px;
-  place-items: center;
-  border: 1.5px solid #8A503A;
-  border-radius: 4px 10px 4px 4px;
-  color: #8A503A;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+.jk-certificate-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(43, 38, 35, 0.2);
+  border-radius: 7px;
+  background: #E7E0D3;
+  box-shadow: 0 4px 10px rgba(24, 21, 19, 0.12);
+}
+
+.jk-certificate-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.jk-certificate-card:hover .jk-certificate-thumbnail img,
+.jk-certificate-card:focus-visible .jk-certificate-thumbnail img {
+  transform: scale(1.035);
 }
 
 .jk-certificate-provider {
@@ -1181,6 +1192,7 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
   .jk-text-link,
   .jk-project-card,
   .jk-certificate-card,
+  .jk-certificate-thumbnail img,
   .jk-certificate-download,
   .jk-certificate-open,
   .jk-season-card,
