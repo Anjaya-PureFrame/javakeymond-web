@@ -25,10 +25,32 @@
 
     </style>
 </head>
-<body>
-    <div class="banner">
+<body class="jk-main-page">
+    <main class="jk-homepage">
+    <section class="banner jk-home-hero" id="home" aria-label="Java Keymond homepage">
         <div class="bg bg1" style="background-image: url('../assets/images/bg-winter.png'); background-position: center 100%;" aria-hidden="true"></div>
         <canvas class="snowfall" aria-hidden="true"></canvas>
+        <!-- HERO SECTION TENGAH -->
+        <section class="jk-hero-section" aria-label="Java Keymond Hero">
+            <div class="jk-hero-content">
+                <h1 class="jk-hero-headline">Where Code Meets Creativity.</h1>
+                <p class="jk-hero-description">
+                    An independent creative space exploring technology, digital experiences, and imaginative ideas.
+                </p>
+                <a href="GameMenu.html" class="jk-explore-btn">
+                    Explore Java Keymond <span class="jk-arrow-up-right" aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <!-- Indikator Scroll Bawah -->
+            <a href="#about-section" class="jk-scroll-indicator" aria-label="Scroll to next section">
+                <span class="jk-scroll-label">SCROLL TO EXPLORE</span>
+                <svg class="jk-scroll-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="7 13 12 18 17 13"></polyline>
+                    <polyline points="7 6 12 11 17 6"></polyline>
+                </svg>
+            </a>
+        </section>
         <nav class="navbar navbar-main" aria-label="Navigasi utama" data-aos="fade-down">
             <a class="logo logo-main" href="Main.html">
                 <img class="logo-icon" src="../assets/images/icon.png" alt="">
@@ -58,7 +80,111 @@
         </div>
         <p class="copyright">© Java Keymond</p>
 
-    </div>
+    </section>
+
+    <section class="jk-content-section jk-about-section" id="about-section" aria-labelledby="about-heading">
+        <div class="jk-section-inner jk-about-layout">
+            <div class="jk-section-copy">
+                <p class="jk-section-kicker">A LITTLE ABOUT US</p>
+                <h2 class="jk-section-heading" id="about-heading">Small stories.<br>Thoughtful code.</h2>
+                <p class="jk-section-description">
+                    Java Keymond is an independent creative space where interactive stories, visual experiments,
+                    and web technology meet. Built from late-night sketches and a love for warm, nostalgic worlds.
+                </p>
+                <a class="jk-text-link" href="AboutUs.html">Meet the studio <span aria-hidden="true">↗</span></a>
+            </div>
+            <aside class="jk-note-card">
+                <span class="jk-note-label">A NOTE FROM THE STUDIO</span>
+                <p>“Setiap baris kode, teks cerita, dan bingkai foto dirancang bukan sekadar untuk dilihat, tetapi untuk dirasakan.”</p>
+                <span class="jk-note-signature">— Keymond Team, Jember</span>
+            </aside>
+        </div>
+    </section>
+
+    <section class="jk-content-section jk-projects-section" id="projects" aria-labelledby="projects-heading">
+        <div class="jk-section-inner">
+            <div class="jk-section-header">
+                <div>
+                    <p class="jk-section-kicker">THE PROJECT JOURNAL</p>
+                    <h2 class="jk-section-heading" id="projects-heading">Ideas in progress,<br>memories in chapters.</h2>
+                </div>
+                <a class="jk-text-link" href="GameMenu.html">Browse all projects <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="jk-project-grid">
+                <a class="jk-project-card" href="GameMenu.html">
+                    <span class="jk-project-number">01 / GAME</span>
+                    <h3>Senja Musim Gugur</h3>
+                    <p>A mysterious letter waits inside an old wooden station locker.</p>
+                    <span class="jk-project-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="jk-project-card" href="GameMenu.html">
+                    <span class="jk-project-number">02 / GAME</span>
+                    <h3>Embun Pagi &amp; Kopi Hangat</h3>
+                    <p>A quiet conversation unfolds on a bench in the city garden.</p>
+                    <span class="jk-project-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="jk-project-card" href="GameMenu.html">
+                    <span class="jk-project-number">03 / WEB</span>
+                    <h3>Bayangan Lampu Jalan</h3>
+                    <p>Follow the missing clues before the last light fades.</p>
+                    <span class="jk-project-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="jk-project-card" href="GameMenu.html">
+                    <span class="jk-project-number">04 / APP</span>
+                    <h3>Frekuensi Tengah Malam</h3>
+                    <p>An old radio, a midnight broadcast, and one last confession.</p>
+                    <span class="jk-project-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="jk-content-section jk-news-section" id="news" aria-labelledby="news-heading">
+        <div class="jk-section-inner">
+            <div class="jk-section-header">
+                <div>
+                    <p class="jk-section-kicker">FIELD NOTES &amp; SEASONAL ARCHIVE</p>
+                    <h2 class="jk-section-heading" id="news-heading">A world in changing light.</h2>
+                </div>
+                <p class="jk-section-description jk-news-intro">
+                    No new dispatches just yet. Explore the seasonal scenes and story fragments already kept in the archive.
+                </p>
+            </div>
+            <div class="jk-season-grid">
+                <a class="jk-season-card jk-season-winter" href="GameMenu.html">
+                    <span class="jk-season-label">THE HOMEPAGE LANDSCAPE</span>
+                    <h3>Quiet winter</h3>
+                    <span class="jk-season-link">Explore the studio <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="jk-season-card jk-season-autumn" href="GameMenu.html">
+                    <span class="jk-season-label">CHAPTER 01 · STORY ARCHIVE</span>
+                    <h3>Senja musim gugur</h3>
+                    <span class="jk-season-link">Read the project archive <span aria-hidden="true">↗</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="jk-content-section jk-contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="jk-section-inner jk-contact-card">
+            <p class="jk-section-kicker">LET'S KEEP IN TOUCH</p>
+            <h2 class="jk-section-heading" id="contact-heading">Every good story<br>leaves a door open.</h2>
+            <p class="jk-section-description">
+                Follow the work, find a project, or come back when the next chapter arrives.
+            </p>
+            <div class="jk-contact-links">
+                <a href="https://github.com/Anjaya-PureFrame" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://www.instagram.com/javakeymond.my.id/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="jk-home-footer">
+        <a href="#home">JAVA KEYMOND</a>
+        <span>Independent stories, made with care.</span>
+        <span>© Java Keymond</span>
+    </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="../assets/js/Jawa.js"></script>
