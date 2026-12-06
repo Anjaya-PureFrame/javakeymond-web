@@ -165,6 +165,63 @@
         </div>
     </section>
 
+    <section class="jk-content-section jk-certifications-section" id="certifications" aria-labelledby="certifications-heading">
+        <div class="jk-section-inner">
+            <div class="jk-section-header">
+                <div>
+                    <p class="jk-section-kicker">LEARNING, RECOGNIZED</p>
+                    <h2 class="jk-section-heading" id="certifications-heading">Certifications &amp; Achievements</h2>
+                </div>
+                <p class="jk-section-description jk-certifications-intro">
+                    A few milestones from an ongoing journey in technology, data, and creative work.
+                    Select a certificate to preview or download the original PDF.
+                </p>
+            </div>
+            <div class="jk-certificate-grid">
+                <button class="jk-certificate-card" type="button"
+                    data-certificate-src="../assets/images/certificate/sertifikat%20google.pdf"
+                    data-certificate-title="Google Certificate"
+                    data-download-name="Google Certificate.pdf">
+                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-provider">GOOGLE</span>
+                    <span class="jk-certificate-title">Google Certificate</span>
+                    <span class="jk-certificate-description">A learning certificate issued by Google. Open the document to see the program and achievement details.</span>
+                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                </button>
+                <button class="jk-certificate-card" type="button"
+                    data-certificate-src="../assets/images/certificate/sertifikat%20career%20canvas.pdf"
+                    data-certificate-title="Career Canvas Certificate"
+                    data-download-name="Career Canvas Certificate.pdf">
+                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-provider">CAREER CANVAS</span>
+                    <span class="jk-certificate-title">Career Canvas</span>
+                    <span class="jk-certificate-description">A Career Canvas certificate. Open the original to view the specific program and recognition.</span>
+                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                </button>
+                <button class="jk-certificate-card" type="button"
+                    data-certificate-src="../assets/images/certificate/Certificate%20Datacamp%20-%20Introduce%20SQL.pdf"
+                    data-certificate-title="Introduction to SQL"
+                    data-download-name="DataCamp - Introduction to SQL.pdf">
+                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-provider">DATACAMP · DATA</span>
+                    <span class="jk-certificate-title">Introduction to SQL</span>
+                    <span class="jk-certificate-description">An introduction to querying relational data with SQL and retrieving useful information from databases.</span>
+                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                </button>
+                <button class="jk-certificate-card" type="button"
+                    data-certificate-src="../assets/images/certificate/Certificate%20Datacamp%20-%20Introduce%20AI%20For%20Work.pdf"
+                    data-certificate-title="Introduction to AI for Work"
+                    data-download-name="DataCamp - Introduction to AI for Work.pdf">
+                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-provider">DATACAMP · AI</span>
+                    <span class="jk-certificate-title">Introduction to AI for Work</span>
+                    <span class="jk-certificate-description">An introduction to practical ways artificial intelligence can support everyday work.</span>
+                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
     <section class="jk-content-section jk-contact-section" id="contact" aria-labelledby="contact-heading">
         <div class="jk-section-inner jk-contact-card">
             <p class="jk-section-kicker">LET'S KEEP IN TOUCH</p>
@@ -186,7 +243,61 @@
         <span>© Java Keymond</span>
     </footer>
 
+    <dialog class="jk-certificate-dialog" aria-labelledby="jk-certificate-dialog-title" aria-describedby="jk-certificate-dialog-description">
+        <div class="jk-certificate-dialog-header">
+            <div>
+                <p class="jk-section-kicker">CERTIFICATE PREVIEW</p>
+                <h3 id="jk-certificate-dialog-title">Certificate</h3>
+            </div>
+            <button class="jk-certificate-close" type="button" aria-label="Close certificate preview">&times;</button>
+        </div>
+        <p class="jk-certificate-dialog-description" id="jk-certificate-dialog-description">
+            Preview the original certificate or download the PDF.
+        </p>
+        <iframe class="jk-certificate-preview" title="Certificate PDF preview"></iframe>
+        <div class="jk-certificate-dialog-actions">
+            <a class="jk-certificate-download" href="#" download>Download certificate</a>
+            <a class="jk-certificate-open" href="#" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+        </div>
+    </dialog>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="../assets/js/Jawa.js"></script>
+    <script>
+        const certificateDialog = document.querySelector(".jk-certificate-dialog");
+
+        if (certificateDialog) {
+            const certificateTitle = certificateDialog.querySelector("#jk-certificate-dialog-title");
+            const certificatePreview = certificateDialog.querySelector(".jk-certificate-preview");
+            const certificateDownload = certificateDialog.querySelector(".jk-certificate-download");
+            const certificateOpen = certificateDialog.querySelector(".jk-certificate-open");
+
+            document.querySelectorAll(".jk-certificate-card").forEach((card) => {
+                card.addEventListener("click", () => {
+                    const source = card.dataset.certificateSrc;
+                    certificateTitle.textContent = card.dataset.certificateTitle;
+                    certificatePreview.src = source;
+                    certificateDownload.href = source;
+                    certificateDownload.download = card.dataset.downloadName;
+                    certificateOpen.href = source;
+                    certificateDialog.showModal();
+                });
+            });
+
+            certificateDialog.querySelector(".jk-certificate-close").addEventListener("click", () => {
+                certificateDialog.close();
+            });
+
+            certificateDialog.addEventListener("click", (event) => {
+                if (event.target === certificateDialog) {
+                    certificateDialog.close();
+                }
+            });
+
+            certificateDialog.addEventListener("close", () => {
+                certificatePreview.removeAttribute("src");
+            });
+        }
+    </script>
 </body>
 </html>
