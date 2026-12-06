@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.1.2/dist/locomotive-scroll.css">
     <link rel="stylesheet" href="../assets/css/UI.css">
     <link rel="stylesheet" href="../assets/css/cursor.css">
     <link rel="preload" as="image" href="../assets/images/bg-winter.png">
@@ -28,12 +28,12 @@
 <body class="jk-main-page">
     <main class="jk-homepage">
     <section class="banner jk-home-hero" id="home" aria-label="Java Keymond homepage">
-        <div class="bg bg1" style="background-image: url('../assets/images/bg-winter.png'); background-position: center 100%;" aria-hidden="true"></div>
+        <div class="bg bg1" data-scroll data-scroll-speed="-0.08" data-scroll-enable-touch-speed style="background-image: url('../assets/images/bg-winter.png'); background-position: center 100%;" aria-hidden="true"></div>
         <canvas class="snowfall" aria-hidden="true"></canvas>
         <!-- HERO SECTION TENGAH -->
         <section class="jk-hero-section" aria-label="Java Keymond Hero">
-            <div class="jk-hero-content">
-                <h1 class="jk-hero-headline">Where Code Meets Creativity.</h1>
+            <div class="jk-hero-content" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
+                <h1 class="jk-hero-headline" data-scroll data-scroll-speed="0.025">Where Code Meets Creativity.</h1>
                 <p class="jk-hero-description">
                     An independent creative space exploring technology, digital experiences, and imaginative ideas.
                 </p>
@@ -51,7 +51,7 @@
                 </svg>
             </a>
         </section>
-        <nav class="navbar navbar-main" aria-label="Navigasi utama" data-aos="fade-down">
+        <nav class="navbar navbar-main" aria-label="Navigasi utama">
             <a class="logo logo-main" href="Main.html">
                 <img class="logo-icon" src="../assets/images/icon.png" alt="">
                 <span class="logo-text"><span>JA<span class="logo-autumn">V</span>A</span><span><span class="logo-key">KEY</span>MOND</span></span>
@@ -84,7 +84,7 @@
 
     <section class="jk-content-section jk-about-section" id="about-section" aria-labelledby="about-heading">
         <div class="jk-section-inner jk-about-layout">
-            <div class="jk-section-copy">
+            <div class="jk-section-copy" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <p class="jk-section-kicker">A LITTLE ABOUT US</p>
                 <h2 class="jk-section-heading" id="about-heading">Small stories.<br>Thoughtful code.</h2>
                 <p class="jk-section-description">
@@ -93,17 +93,19 @@
                 </p>
                 <a class="jk-text-link" href="AboutUs.html">Meet the studio <span aria-hidden="true">↗</span></a>
             </div>
-            <aside class="jk-note-card">
-                <span class="jk-note-label">A NOTE FROM THE STUDIO</span>
-                <p>“Setiap baris kode, teks cerita, dan bingkai foto dirancang bukan sekadar untuk dilihat, tetapi untuk dirasakan.”</p>
-                <span class="jk-note-signature">— Keymond Team, Jember</span>
-            </aside>
+            <div class="jk-note-parallax" data-scroll data-scroll-speed="0.08" data-scroll-enable-touch-speed>
+                <aside class="jk-note-card" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
+                    <span class="jk-note-label">A NOTE FROM THE STUDIO</span>
+                    <p>“Setiap baris kode, teks cerita, dan bingkai foto dirancang bukan sekadar untuk dilihat, tetapi untuk dirasakan.”</p>
+                    <span class="jk-note-signature">— Keymond Team, Jember</span>
+                </aside>
+            </div>
         </div>
     </section>
 
     <section class="jk-content-section jk-projects-section" id="projects" aria-labelledby="projects-heading">
         <div class="jk-section-inner">
-            <div class="jk-section-header">
+            <div class="jk-section-header" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <div>
                     <p class="jk-section-kicker">THE PROJECT JOURNAL</p>
                     <h2 class="jk-section-heading" id="projects-heading">Ideas in progress,<br>memories in chapters.</h2>
@@ -111,26 +113,26 @@
                 <a class="jk-text-link" href="GameMenu.html">Browse all projects <span aria-hidden="true">↗</span></a>
             </div>
             <div class="jk-project-grid">
-                <a class="jk-project-card" href="GameMenu.html">
-                    <span class="jk-project-number">01 / GAME</span>
+                <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
+                    <span class="jk-project-number" data-scroll data-scroll-speed="0.025">01 / GAME</span>
                     <h3>Senja Musim Gugur</h3>
                     <p>A mysterious letter waits inside an old wooden station locker.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="jk-project-card" href="GameMenu.html">
-                    <span class="jk-project-number">02 / GAME</span>
+                <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
+                    <span class="jk-project-number" data-scroll data-scroll-speed="-0.025">02 / GAME</span>
                     <h3>Embun Pagi &amp; Kopi Hangat</h3>
                     <p>A quiet conversation unfolds on a bench in the city garden.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="jk-project-card" href="GameMenu.html">
-                    <span class="jk-project-number">03 / WEB</span>
+                <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
+                    <span class="jk-project-number" data-scroll data-scroll-speed="0.025">03 / WEB</span>
                     <h3>Bayangan Lampu Jalan</h3>
                     <p>Follow the missing clues before the last light fades.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="jk-project-card" href="GameMenu.html">
-                    <span class="jk-project-number">04 / APP</span>
+                <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
+                    <span class="jk-project-number" data-scroll data-scroll-speed="-0.025">04 / APP</span>
                     <h3>Frekuensi Tengah Malam</h3>
                     <p>An old radio, a midnight broadcast, and one last confession.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
@@ -141,7 +143,7 @@
 
     <section class="jk-content-section jk-news-section" id="news" aria-labelledby="news-heading">
         <div class="jk-section-inner">
-            <div class="jk-section-header">
+            <div class="jk-section-header" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <div>
                     <p class="jk-section-kicker">FIELD NOTES &amp; SEASONAL ARCHIVE</p>
                     <h2 class="jk-section-heading" id="news-heading">A world in changing light.</h2>
@@ -151,14 +153,14 @@
                 </p>
             </div>
             <div class="jk-season-grid">
-                <a class="jk-season-card jk-season-winter" href="GameMenu.html">
+                <a class="jk-season-card jk-season-winter" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                     <span class="jk-season-label">THE HOMEPAGE LANDSCAPE</span>
-                    <h3>Quiet winter</h3>
+                    <h3 data-scroll data-scroll-speed="0.035">Quiet winter</h3>
                     <span class="jk-season-link">Explore the studio <span aria-hidden="true">↗</span></span>
                 </a>
-                <a class="jk-season-card jk-season-autumn" href="GameMenu.html">
+                <a class="jk-season-card jk-season-autumn" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                     <span class="jk-season-label">CHAPTER 01 · STORY ARCHIVE</span>
-                    <h3>Senja musim gugur</h3>
+                    <h3 data-scroll data-scroll-speed="-0.035">Senja musim gugur</h3>
                     <span class="jk-season-link">Read the project archive <span aria-hidden="true">↗</span></span>
                 </a>
             </div>
@@ -167,7 +169,7 @@
 
     <section class="jk-content-section jk-certifications-section" id="certifications" aria-labelledby="certifications-heading">
         <div class="jk-section-inner">
-            <div class="jk-section-header">
+            <div class="jk-section-header" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <div>
                     <p class="jk-section-kicker">LEARNING, RECOGNIZED</p>
                     <h2 class="jk-section-heading" id="certifications-heading">Certifications &amp; Achievements</h2>
@@ -178,41 +180,41 @@
                 </p>
             </div>
             <div class="jk-certificate-grid">
-                <button class="jk-certificate-card" type="button"
+                <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/sertifikat%20google.pdf"
                     data-certificate-title="Google Certificate"
                     data-download-name="Google Certificate.pdf">
-                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-mark" data-scroll data-scroll-speed="0.035" aria-hidden="true">PDF</span>
                     <span class="jk-certificate-provider">GOOGLE</span>
                     <span class="jk-certificate-title">Google Certificate</span>
                     <span class="jk-certificate-description">A learning certificate issued by Google. Open the document to see the program and achievement details.</span>
                     <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
-                <button class="jk-certificate-card" type="button"
+                <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/sertifikat%20career%20canvas.pdf"
                     data-certificate-title="Career Canvas Certificate"
                     data-download-name="Career Canvas Certificate.pdf">
-                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-mark" data-scroll data-scroll-speed="-0.035" aria-hidden="true">PDF</span>
                     <span class="jk-certificate-provider">CAREER CANVAS</span>
                     <span class="jk-certificate-title">Career Canvas</span>
                     <span class="jk-certificate-description">A Career Canvas certificate. Open the original to view the specific program and recognition.</span>
                     <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
-                <button class="jk-certificate-card" type="button"
+                <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/Certificate%20Datacamp%20-%20Introduce%20SQL.pdf"
                     data-certificate-title="Introduction to SQL"
                     data-download-name="DataCamp - Introduction to SQL.pdf">
-                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-mark" data-scroll data-scroll-speed="0.035" aria-hidden="true">PDF</span>
                     <span class="jk-certificate-provider">DATACAMP · DATA</span>
                     <span class="jk-certificate-title">Introduction to SQL</span>
                     <span class="jk-certificate-description">An introduction to querying relational data with SQL and retrieving useful information from databases.</span>
                     <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
-                <button class="jk-certificate-card" type="button"
+                <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/Certificate%20Datacamp%20-%20Introduce%20AI%20For%20Work.pdf"
                     data-certificate-title="Introduction to AI for Work"
                     data-download-name="DataCamp - Introduction to AI for Work.pdf">
-                    <span class="jk-certificate-mark" aria-hidden="true">PDF</span>
+                    <span class="jk-certificate-mark" data-scroll data-scroll-speed="-0.035" aria-hidden="true">PDF</span>
                     <span class="jk-certificate-provider">DATACAMP · AI</span>
                     <span class="jk-certificate-title">Introduction to AI for Work</span>
                     <span class="jk-certificate-description">An introduction to practical ways artificial intelligence can support everyday work.</span>
@@ -223,7 +225,7 @@
     </section>
 
     <section class="jk-content-section jk-contact-section" id="contact" aria-labelledby="contact-heading">
-        <div class="jk-section-inner jk-contact-card">
+        <div class="jk-section-inner jk-contact-card" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
             <p class="jk-section-kicker">LET'S KEEP IN TOUCH</p>
             <h2 class="jk-section-heading" id="contact-heading">Every good story<br>leaves a door open.</h2>
             <p class="jk-section-description">
@@ -261,8 +263,28 @@
         </div>
     </dialog>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.1.2/bundled/locomotive-scroll.min.js"></script>
     <script src="../assets/js/Jawa.js"></script>
+    <script>
+        if (typeof window.LocomotiveScroll === "function") {
+            const locomotiveScroll = new window.LocomotiveScroll({
+                lenisOptions: {
+                    anchors: {
+                        duration: 1.2,
+                        easing: (t) => 1 - Math.pow(1 - t, 3)
+                    },
+                    lerp: 0.08,
+                    respectReducedMotion: false
+                },
+                enableTouchSpeed: false
+            });
+
+            document.body.classList.add("locomotive-ready");
+            window.addEventListener("pagehide", () => locomotiveScroll.destroy(), { once: true });
+        } else {
+            console.error("Locomotive Scroll failed to load; native browser scrolling remains active.");
+        }
+    </script>
     <script>
         const certificateDialog = document.querySelector(".jk-certificate-dialog");
 
