@@ -732,9 +732,16 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
 }
 
 .jk-project-arrow {
+  display: inline-block;
   margin-top: auto;
   color: #8A503A;
   font-size: 1.1rem;
+  transition: transform 0.25s ease;
+}
+
+.jk-project-card:hover .jk-project-arrow,
+.jk-project-card:focus-visible .jk-project-arrow {
+  transform: translate(3px, -3px);
 }
 
 .jk-news-intro {
@@ -1198,6 +1205,7 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
 @media (prefers-reduced-motion: reduce) {
   .jk-text-link,
   .jk-project-card,
+  .jk-project-arrow,
   .jk-certificate-card,
   .jk-certificate-thumbnail img,
   .jk-certificate-download,
