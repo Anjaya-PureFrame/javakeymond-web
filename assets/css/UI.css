@@ -457,7 +457,7 @@ html.lenis {
 }
 
 .jk-scroll-chevron {
-  animation: jkGentleBounce 2.2s ease-in-out infinite;
+  animation: jkGentleBounce 1.6s ease-in-out infinite;
 }
 
 @keyframes jkGentleBounce {
@@ -465,7 +465,7 @@ html.lenis {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
 }
 
