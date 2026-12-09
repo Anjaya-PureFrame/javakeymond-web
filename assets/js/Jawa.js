@@ -101,12 +101,17 @@ if (snowCanvas) {
 
 const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.querySelector(".nav-links");
+const socialLinks = document.querySelector(".social-links");
 
 if (menuBtn && navLinks) {
     menuBtn.addEventListener("click", () => {
         menuBtn.classList.toggle("active");
         navLinks.classList.toggle("active");
-        menuBtn.setAttribute("aria-expanded", menuBtn.classList.contains("active"));
+        const isMenuOpen = menuBtn.classList.contains("active");
+        menuBtn.setAttribute("aria-expanded", isMenuOpen);
+        if (socialLinks) {
+            socialLinks.classList.toggle("is-visible", isMenuOpen);
+        }
     });
 }
 

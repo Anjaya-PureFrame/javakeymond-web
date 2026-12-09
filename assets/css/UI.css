@@ -350,6 +350,23 @@ button {
         z-index:1001;
     }
 
+    .social-links
+    {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .social-links.is-visible
+    {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
     .navbar-main .language-switch
     {
         top: 100%;
@@ -1358,6 +1375,91 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
     background-attachment: scroll;
   }
 
+  .navbar-main {
+    width: calc(100% - 32px);
+    min-height: 72px;
+    padding: 14px 0;
+  }
+
+  .navbar-main .logo-main {
+    top: 50%;
+    left: 0;
+    gap: 7px;
+    transform: translateY(-50%);
+    font-size: 14px;
+  }
+
+  .navbar-main .logo-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .navbar-main .menu-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(20, 18, 16, 0.35);
+  }
+
+  .navbar-main .menu-btn span {
+    left: 9px;
+    width: 22px;
+    height: 2px;
+  }
+
+  .navbar-main .menu-btn span:nth-child(1) {
+    top: 14px;
+  }
+
+  .navbar-main .menu-btn span:nth-child(2) {
+    top: 24px;
+    bottom: auto;
+  }
+
+  .navbar-main .language-switch {
+    top: calc(100% + 6px);
+  }
+
+  .navbar-main .nav-links {
+    width: min(280px, 82vw);
+    padding: 84px 24px 24px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    box-sizing: border-box;
+  }
+
+  .social-links {
+    right: 16px;
+    bottom: 70px;
+    gap: 8px;
+  }
+
+  .social-icon,
+  .social-icon-unlinked {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .social-icon-unlinked {
+    opacity: 0.9;
+  }
+
+  .copyright {
+    bottom: 82px;
+    left: 16px;
+    font-size: 11px;
+  }
+
+  .jk-scroll-indicator {
+    bottom: 14px;
+  }
+
+  .jk-scroll-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
   .jk-about-layout {
     grid-template-columns: 1fr;
     gap: 42px;
@@ -1404,6 +1506,36 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
   .jk-home-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-main .logo-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .navbar-main .logo-main {
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .navbar-main .menu-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navbar-main .menu-btn span {
+    left: 8px;
+    width: 20px;
+  }
+
+  .navbar-main .menu-btn span:nth-child(1) {
+    top: 12px;
+  }
+
+  .navbar-main .menu-btn span:nth-child(2) {
+    top: 22px;
   }
 }
 
