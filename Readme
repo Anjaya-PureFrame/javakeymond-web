@@ -1,1 +1,13 @@
 PANDUAN INSTALASI WEBSITE RESMI JAVA KEYMOND
+
+## Live Demo
+Website ini sudah online dan dapat diakses melalui:
+- **URL:** [https://javakeymond.my.id](https://javakeymond.my.id)
+
+## Deployment & Workflow
+- **Server:** VPS Linux dengan **Nginx** dan **SSL/HTTPS (Let's Encrypt / Certbot)**
+- **Entry Point:** `pages/Main.html`
+- **Alur Update:**
+  1. Edit kode di **VS Code**
+  2. `git add .` → `git commit -m "..."` → `git push` ke GitHub
+  3. Masuk ke VPS lalu jalankan `cd /var/www/javakeymond-web && git pull`
