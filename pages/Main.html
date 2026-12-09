@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Selamat datang di Java Keymond Studio.">
-    <title>Java Keymond Studio</title>
+    <meta name="description" content="Selamat datang di Java Keymond Studio." data-i18n-meta-description>
+    <title data-i18n="page_title">Java Keymond Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,18 +33,18 @@
         <!-- HERO SECTION TENGAH -->
         <section class="jk-hero-section" aria-label="Java Keymond Hero">
             <div class="jk-hero-content" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
-                <h1 class="jk-hero-headline" data-scroll data-scroll-speed="0.025">Welcome to JAVA KEYMOND</h1>
-                <p class="jk-hero-description">
+                <h1 class="jk-hero-headline" data-scroll data-scroll-speed="0.025" data-i18n="hero_title">Welcome to JAVA KEYMOND</h1>
+                <p class="jk-hero-description" data-i18n="hero_description">
                     A place where Jaya Ramanda develops his skills and explores ideas to bring them to life.
                 </p>
-                <a href="GameMenu.html" class="jk-explore-btn">
+                <a href="GameMenu.html" class="jk-explore-btn" data-i18n="explore_button">
                     Explore Java Keymond <span class="jk-arrow-up-right" aria-hidden="true">↗</span>
                 </a>
             </div>
 
             <!-- Indikator Scroll Bawah -->
             <a href="#about-section" class="jk-scroll-indicator" aria-label="Scroll to next section">
-                <span class="jk-scroll-label">SCROLL TO EXPLORE</span>
+                <span class="jk-scroll-label" data-i18n="scroll_label">SCROLL TO EXPLORE</span>
                 <svg class="jk-scroll-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="7 13 12 18 17 13"></polyline>
                     <polyline points="7 6 12 11 17 6"></polyline>
@@ -57,11 +57,17 @@
                 <span class="logo-text"><span>JA<span class="logo-autumn">V</span>A</span><span><span class="logo-key">KEY</span>MOND</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="GameMenu.html">PROJECT</a></li>
-                <li><a href="AboutUs.html">About Us</a></li>
-                <li><a href="News.html">News</a></li>
-                <li><a href="Community.html">Community</a></li>
+                <li><a href="GameMenu.html" data-i18n="nav_project">PROJECT</a></li>
+                <li><a href="AboutUs.html" data-i18n="nav_about">About Us</a></li>
+                <li><a href="News.html" data-i18n="nav_news">News</a></li>
+                <li><a href="Community.html" data-i18n="nav_community">Community</a></li>
             </ul>
+            <div class="language-switch">
+                <select class="language-select" id="languageSelect" aria-label="Pilih bahasa: Indonesia atau English">
+                    <option value="id">ID</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
             <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
                 <span></span>
                 <span></span>
@@ -85,18 +91,18 @@
     <section class="jk-content-section jk-about-section" id="about-section" aria-labelledby="about-heading">
         <div class="jk-section-inner jk-about-layout">
             <div class="jk-section-copy" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
-                <p class="jk-section-kicker">A LITTLE ABOUT US</p>
-                <h2 class="jk-section-heading" id="about-heading">Small stories.<br>Thoughtful code.</h2>
-                <p class="jk-section-description">
+                <p class="jk-section-kicker" data-i18n="about_kicker">A LITTLE ABOUT US</p>
+                <h2 class="jk-section-heading" id="about-heading" data-i18n="about_title">Small stories.<br>Thoughtful code.</h2>
+                <p class="jk-section-description" data-i18n="about_description">
                     Java Keymond is an independent creative space where interactive stories, visual experiments,
                     and web technology meet. Built from late-night sketches and a love for warm, nostalgic worlds.
                 </p>
-                <a class="jk-text-link" href="AboutUs.html">Meet the studio <span aria-hidden="true">↗</span></a>
+                <a class="jk-text-link" href="AboutUs.html" data-i18n="about_link">Meet the studio <span aria-hidden="true">↗</span></a>
             </div>
             <div class="jk-note-parallax" data-scroll data-scroll-speed="0.08" data-scroll-enable-touch-speed>
                 <aside class="jk-note-card" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
-                    <span class="jk-note-label">A NOTE FROM THE GOAT</span>
-                    <p>“Programs should be written to be readable by humans, while the ability to be executed by a machine is merely a secondary feature.”</p>
+                    <span class="jk-note-label" data-i18n="note_label">A NOTE FROM THE GOAT</span>
+                    <p data-i18n="note_quote">“Programs should be written to be readable by humans, while the ability to be executed by a machine is merely a secondary feature.”</p>
                     <span class="jk-note-signature">— Harold Abelson, MIT Computer Science</span>
                 </aside>
             </div>
@@ -107,10 +113,10 @@
         <div class="jk-section-inner">
             <div class="jk-section-header" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <div>
-                    <p class="jk-section-kicker">THE PROJECT JOURNAL</p>
-                    <h2 class="jk-section-heading" id="projects-heading">Ideas in progress,<br>memories in chapters.</h2>
+                    <p class="jk-section-kicker" data-i18n="projects_kicker">THE PROJECT JOURNAL</p>
+                    <h2 class="jk-section-heading" id="projects-heading" data-i18n="projects_title">Ideas in progress,<br>memories in chapters.</h2>
                 </div>
-                <a class="jk-text-link" href="GameMenu.html">Browse all projects <span aria-hidden="true">↗</span></a>
+                <a class="jk-text-link" href="GameMenu.html" data-i18n="projects_link">Browse all projects <span aria-hidden="true">↗</span></a>
             </div>
             <div class="jk-project-grid">
                 <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
@@ -119,7 +125,7 @@
                     </span>
                     <span class="jk-project-number" data-scroll data-scroll-speed="0.025">01 / GAME</span>
                     <h3>Before The Goodbye</h3>
-                    <p>A mysterious letter waits inside an old wooden station locker.</p>
+                    <p data-i18n="project1_description">A mysterious letter waits inside an old wooden station locker.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
@@ -128,7 +134,7 @@
                     </span>
                     <span class="jk-project-number" data-scroll data-scroll-speed="-0.025">02 / GAME</span>
                     <h3>Embun Pagi &amp; Kopi Hangat</h3>
-                    <p>Cooming soon.</p>
+                    <p data-i18n="project2_description">Coming soon.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
@@ -145,7 +151,7 @@
                     </span>
                     <span class="jk-project-number" data-scroll data-scroll-speed="0.025">03 / WEB</span>
                     <h3>Lost And Found System</h3>
-                    <p>A website that serves as a platform for reporting items found or lost within the campus environment.</p>
+                    <p data-i18n="project3_description">A website that serves as a platform for reporting items found or lost within the campus environment.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a class="jk-project-card" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
@@ -153,14 +159,14 @@
                         <span class="jk-project-phone">
                             <span class="jk-project-app-content">
                                 <span class="jk-project-app-label">IGC · INDONESIA</span>
-                                <span class="jk-project-app-weather">28° <span>Cloudy</span></span>
-                                <span class="jk-project-app-alert"><i class="fa-solid fa-house-crack" aria-hidden="true"></i> Earthquake updates</span>
+                                <span class="jk-project-app-weather">28° <span data-i18n="weather_cloudy">Cloudy</span></span>
+                                <span class="jk-project-app-alert"><i class="fa-solid fa-house-crack" aria-hidden="true"></i> <span data-i18n="earthquake_updates">Earthquake updates</span></span>
                             </span>
                         </span>
                     </span>
                     <span class="jk-project-number" data-scroll data-scroll-speed="-0.025">04 / APP</span>
                     <h3>IGC - Information Gempa Cuaca</h3>
-                    <p>An application that monitors earthquake conditions and weather in real time, based on the user's location within Indonesia.</p>
+                    <p data-i18n="project4_description">An application that monitors earthquake conditions and weather in real time, based on the user's location within Indonesia.</p>
                     <span class="jk-project-arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -171,23 +177,23 @@
         <div class="jk-section-inner">
             <div class="jk-section-header" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <div>
-                    <p class="jk-section-kicker">FIELD NOTES &amp; SEASONAL ARCHIVE</p>
-                    <h2 class="jk-section-heading" id="news-heading">A world in changing light.</h2>
+                    <p class="jk-section-kicker" data-i18n="news_kicker">FIELD NOTES &amp; SEASONAL ARCHIVE</p>
+                    <h2 class="jk-section-heading" id="news-heading" data-i18n="news_title">A world in changing light.</h2>
                 </div>
-                <p class="jk-section-description jk-news-intro">
+                <p class="jk-section-description jk-news-intro" data-i18n="news_description">
                     No new dispatches just yet. Explore the seasonal scenes and story fragments already kept in the archive.
                 </p>
             </div>
             <div class="jk-season-grid">
                 <a class="jk-season-card jk-season-winter" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
-                    <span class="jk-season-label">THE HOMEPAGE LANDSCAPE</span>
-                    <h3 data-scroll data-scroll-speed="0.035">Quiet winter</h3>
-                    <span class="jk-season-link">Explore the studio <span aria-hidden="true">↗</span></span>
+                    <span class="jk-season-label" data-i18n="season1_label">THE HOMEPAGE LANDSCAPE</span>
+                    <h3 data-scroll data-scroll-speed="0.035" data-i18n="season1_title">Quiet winter</h3>
+                    <span class="jk-season-link" data-i18n="season1_link">Explore the studio <span aria-hidden="true">↗</span></span>
                 </a>
                 <a class="jk-season-card jk-season-autumn" href="GameMenu.html" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
-                    <span class="jk-season-label">CHAPTER 01 · STORY ARCHIVE</span>
+                    <span class="jk-season-label" data-i18n="season2_label">CHAPTER 01 · STORY ARCHIVE</span>
                     <h3 data-scroll data-scroll-speed="-0.035">Before The Goodbye</h3>
-                    <span class="jk-season-link">Read the project archive <span aria-hidden="true">↗</span></span>
+                    <span class="jk-season-link" data-i18n="season2_link">Read the project archive <span aria-hidden="true">↗</span></span>
                 </a>
             </div>
         </div>
@@ -197,10 +203,10 @@
         <div class="jk-section-inner">
             <div class="jk-section-header" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
                 <div>
-                    <p class="jk-section-kicker">LEARNING, RECOGNIZED</p>
-                    <h2 class="jk-section-heading" id="certifications-heading">Certifications &amp; Achievements</h2>
+                    <p class="jk-section-kicker" data-i18n="certifications_kicker">LEARNING, RECOGNIZED</p>
+                    <h2 class="jk-section-heading" id="certifications-heading" data-i18n="certifications_title">Certifications &amp; Achievements</h2>
                 </div>
-                <p class="jk-section-description jk-certifications-intro">
+                <p class="jk-section-description jk-certifications-intro" data-i18n="certifications_description">
                     The certificates and achievements obtained thus far demonstrate the developer's progress and strong enthusiasm for continued growth. Select a certificate to preview it or to download the original PDF.
                 </p>
             </div>
@@ -214,8 +220,8 @@
                     </span>
                     <span class="jk-certificate-provider">GOOGLE</span>
                     <span class="jk-certificate-title">Google Certificate</span>
-                    <span class="jk-certificate-description">A learning certificate issued by Google. Open the document to see the program and achievement details.</span>
-                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                    <span class="jk-certificate-description" data-i18n="certificate1_description">A learning certificate issued by Google. Open the document to see the program and achievement details.</span>
+                    <span class="jk-certificate-action" data-i18n="certificate_preview">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
                 <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/sertifikat%20career%20canvas.pdf"
@@ -226,8 +232,8 @@
                     </span>
                     <span class="jk-certificate-provider">CAREER CANVAS</span>
                     <span class="jk-certificate-title">Career Canvas</span>
-                    <span class="jk-certificate-description">A Career Canvas certificate. Open the original to view the specific program and recognition.</span>
-                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                    <span class="jk-certificate-description" data-i18n="certificate2_description">A Career Canvas certificate. Open the original to view the specific program and recognition.</span>
+                    <span class="jk-certificate-action" data-i18n="certificate_preview">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
                 <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/Certificate%20Datacamp%20-%20Introduce%20SQL.pdf"
@@ -238,8 +244,8 @@
                     </span>
                     <span class="jk-certificate-provider">DATACAMP · DATA</span>
                     <span class="jk-certificate-title">Introduction to SQL</span>
-                    <span class="jk-certificate-description">An introduction to querying relational data with SQL and retrieving useful information from databases.</span>
-                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                    <span class="jk-certificate-description" data-i18n="certificate3_description">An introduction to querying relational data with SQL and retrieving useful information from databases.</span>
+                    <span class="jk-certificate-action" data-i18n="certificate_preview">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
                 <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
                     data-certificate-src="../assets/images/certificate/Certificate%20Datacamp%20-%20Introduce%20AI%20For%20Work.pdf"
@@ -250,8 +256,8 @@
                     </span>
                     <span class="jk-certificate-provider">DATACAMP · AI</span>
                     <span class="jk-certificate-title">Introduction to AI for Work</span>
-                    <span class="jk-certificate-description">An introduction to practical ways artificial intelligence can support everyday work.</span>
-                    <span class="jk-certificate-action">Preview certificate <span aria-hidden="true">↗</span></span>
+                    <span class="jk-certificate-description" data-i18n="certificate4_description">An introduction to practical ways artificial intelligence can support everyday work.</span>
+                    <span class="jk-certificate-action" data-i18n="certificate_preview">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
             </div>
         </div>
@@ -259,9 +265,9 @@
 
     <section class="jk-content-section jk-contact-section" id="contact" aria-labelledby="contact-heading">
         <div class="jk-section-inner jk-contact-card" data-scroll data-scroll-class="is-inview" data-scroll-reveal>
-            <p class="jk-section-kicker">LET'S KEEP IN TOUCH</p>
-            <h2 class="jk-section-heading" id="contact-heading">The our steps is<br>Learning, writing, and creating the art.</h2>
-            <p class="jk-section-description"> Ready to start a new project together? Let me know and bring your ideas to life.
+            <p class="jk-section-kicker" data-i18n="contact_kicker">LET'S KEEP IN TOUCH</p>
+            <h2 class="jk-section-heading" id="contact-heading" data-i18n="contact_title">Our steps are<br>Learning, writing, and creating art.</h2>
+            <p class="jk-section-description" data-i18n="contact_description"> Ready to start a new project together? Let me know and bring your ideas to life.
             </p>
             <div class="jk-contact-links">
                 <a href="https://github.com/Anjaya-PureFrame" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -275,25 +281,25 @@
 
     <footer class="jk-home-footer">
         <a href="#home">JAVA KEYMOND</a>
-        <span>Independent stories, made with care.</span>
+        <span data-i18n="footer_tagline">Independent stories, made with care.</span>
         <span>© Java Keymond</span>
     </footer>
 
     <dialog class="jk-certificate-dialog" aria-labelledby="jk-certificate-dialog-title" aria-describedby="jk-certificate-dialog-description">
         <div class="jk-certificate-dialog-header">
             <div>
-                <p class="jk-section-kicker">CERTIFICATE PREVIEW</p>
-                <h3 id="jk-certificate-dialog-title">Certificate</h3>
+                <p class="jk-section-kicker" data-i18n="dialog_kicker">CERTIFICATE PREVIEW</p>
+                <h3 id="jk-certificate-dialog-title" data-i18n="dialog_title">Certificate</h3>
             </div>
             <button class="jk-certificate-close" type="button" aria-label="Close certificate preview">&times;</button>
         </div>
-        <p class="jk-certificate-dialog-description" id="jk-certificate-dialog-description">
+        <p class="jk-certificate-dialog-description" id="jk-certificate-dialog-description" data-i18n="dialog_description">
             Preview the original certificate or download the PDF.
         </p>
         <iframe class="jk-certificate-preview" title="Certificate PDF preview"></iframe>
         <div class="jk-certificate-dialog-actions">
-            <a class="jk-certificate-download" href="#" download>Download certificate</a>
-            <a class="jk-certificate-open" href="#" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+            <a class="jk-certificate-download" href="#" download data-i18n="dialog_download">Download certificate</a>
+            <a class="jk-certificate-open" href="#" target="_blank" rel="noopener noreferrer" data-i18n="dialog_open">Open PDF in new tab</a>
         </div>
     </dialog>
 
@@ -354,6 +360,150 @@
                 certificatePreview.removeAttribute("src");
             });
         }
+    </script>
+    <script>
+        const translations = {
+            id: {
+                page_title: "Java Keymond Studio",
+                hero_title: "Selamat Datang di JAVA KEYMOND",
+                hero_description: "Tempat Jaya Ramanda mengembangkan kemampuan dan mengeksplorasi ide untuk diwujudkan.",
+                explore_button: "Jelajahi Java Keymond",
+                scroll_label: "GESER UNTUK MENJELAJAH",
+                nav_project: "PROYEK",
+                nav_about: "Tentang Kami",
+                nav_news: "Berita",
+                nav_community: "Komunitas",
+                about_kicker: "SEDIKIT TENTANG KAMI",
+                about_title: "Cerita sederhana.<br>Kode yang penuh pertimbangan.",
+                about_description: "Java Keymond adalah ruang kreatif independen tempat cerita interaktif, eksperimen visual, dan teknologi web bertemu. Dibangun dari sketsa larut malam dan kecintaan pada dunia yang hangat serta nostalgik.",
+                about_link: "Kenali studio",
+                note_label: "CATATAN DARI GOAT",
+                note_quote: "\"Program harus ditulis agar dapat dibaca oleh manusia, sedangkan kemampuan dijalankan mesin hanyalah fitur sekunder.\"",
+                projects_kicker: "JURNAL PROYEK",
+                projects_title: "Ide yang berkembang,<br>kenangan dalam lembar cerita.",
+                projects_link: "Lihat semua proyek",
+                project1_description: "Surat misterius menunggu di loker kayu tua sebuah stasiun lama.",
+                project2_description: "Segera hadir.",
+                project3_description: "Website sebagai platform pelaporan barang hilang atau ditemukan di lingkungan kampus.",
+                weather_cloudy: "Berawan",
+                earthquake_updates: "Pembaruan gempa",
+                project4_description: "Aplikasi yang memantau kondisi gempa dan cuaca secara real-time berdasarkan lokasi pengguna di Indonesia.",
+                news_kicker: "CATATAN LAPANGAN & ARSIP MUSIMAN",
+                news_title: "Dunia dalam cahaya yang berubah.",
+                news_description: "Belum ada berita baru. Jelajahi lanskap musiman dan cuplikan cerita yang telah tersimpan dalam arsip.",
+                season1_label: "LANDSKAP HALAMAN UTAMA",
+                season1_title: "Musim dingin yang sunyi",
+                season1_link: "Jelajahi studio",
+                season2_label: "BAB 01 · ARSIP CERITA",
+                season2_link: "Baca arsip proyek",
+                certifications_kicker: "BELAJAR, TERREKOGNISI",
+                certifications_title: "Sertifikasi & Pencapaian",
+                certifications_description: "Sertifikat dan pencapaian yang diperoleh sejauh ini menunjukkan perkembangan dan semangat pengembang untuk terus bertumbuh. Pilih sertifikat untuk melihat pratinjau atau mengunduh PDF aslinya.",
+                certificate_preview: "Pratinjau sertifikat",
+                certificate1_description: "Sertifikat pembelajaran dari Google. Buka dokumen untuk melihat program dan detail pencapaian.",
+                certificate2_description: "Sertifikat Career Canvas. Buka dokumen asli untuk melihat program dan pengakuannya.",
+                certificate3_description: "Pengenalan querying data relasional dengan SQL untuk mengambil informasi berguna dari database.",
+                certificate4_description: "Pengenalan cara praktis kecerdasan buatan mendukung pekerjaan sehari-hari.",
+                contact_kicker: "MARI TERHUBUNG",
+                contact_title: "Langkah kami adalah<br>Belajar, menulis, dan menciptakan seni.",
+                contact_description: "Siap memulai proyek baru bersama? Sampaikan ide Anda dan wujudkan bersama kami.",
+                footer_tagline: "Cerita independen, dibuat dengan sepenuh hati.",
+                dialog_kicker: "PRATINJAU SERTIFIKAT",
+                dialog_title: "Sertifikat",
+                dialog_description: "Lihat pratinjau sertifikat asli atau unduh file PDF-nya.",
+                dialog_download: "Unduh sertifikat",
+                dialog_open: "Buka PDF di tab baru"
+            },
+            en: {
+                page_title: "Java Keymond Studio",
+                hero_title: "Welcome to JAVA KEYMOND",
+                hero_description: "A place where Jaya Ramanda develops his skills and explores ideas to bring them to life.",
+                explore_button: "Explore Java Keymond",
+                scroll_label: "SCROLL TO EXPLORE",
+                nav_project: "PROJECT",
+                nav_about: "About Us",
+                nav_news: "News",
+                nav_community: "Community",
+                about_kicker: "A LITTLE ABOUT US",
+                about_title: "Small stories.<br>Thoughtful code.",
+                about_description: "Java Keymond is an independent creative space where interactive stories, visual experiments, and web technology meet. Built from late-night sketches and a love for warm, nostalgic worlds.",
+                about_link: "Meet the studio",
+                note_label: "A NOTE FROM THE GOAT",
+                note_quote: "\"Programs should be written to be readable by humans, while the ability to be executed by a machine is merely a secondary feature.\"",
+                projects_kicker: "THE PROJECT JOURNAL",
+                projects_title: "Ideas in progress,<br>memories in chapters.",
+                projects_link: "Browse all projects",
+                project1_description: "A mysterious letter waits inside an old wooden station locker.",
+                project2_description: "Coming soon.",
+                project3_description: "A website that serves as a platform for reporting items found or lost within the campus environment.",
+                weather_cloudy: "Cloudy",
+                earthquake_updates: "Earthquake updates",
+                project4_description: "An application that monitors earthquake conditions and weather in real time, based on the user's location within Indonesia.",
+                news_kicker: "FIELD NOTES & SEASONAL ARCHIVE",
+                news_title: "A world in changing light.",
+                news_description: "No new dispatches just yet. Explore the seasonal scenes and story fragments already kept in the archive.",
+                season1_label: "THE HOMEPAGE LANDSCAPE",
+                season1_title: "Quiet winter",
+                season1_link: "Explore the studio",
+                season2_label: "CHAPTER 01 · STORY ARCHIVE",
+                season2_link: "Read the project archive",
+                certifications_kicker: "LEARNING, RECOGNIZED",
+                certifications_title: "Certifications & Achievements",
+                certifications_description: "The certificates and achievements obtained thus far demonstrate the developer's progress and strong enthusiasm for continued growth. Select a certificate to preview it or to download the original PDF.",
+                certificate_preview: "Preview certificate",
+                certificate1_description: "A learning certificate issued by Google. Open the document to see the program and achievement details.",
+                certificate2_description: "A Career Canvas certificate. Open the original to view the specific program and recognition.",
+                certificate3_description: "An introduction to querying relational data with SQL and retrieving useful information from databases.",
+                certificate4_description: "An introduction to practical ways artificial intelligence can support everyday work.",
+                contact_kicker: "LET'S KEEP IN TOUCH",
+                contact_title: "Our steps are<br>Learning, writing, and creating art.",
+                contact_description: "Ready to start a new project together? Let me know and bring your ideas to life.",
+                footer_tagline: "Independent stories, made with care.",
+                dialog_kicker: "CERTIFICATE PREVIEW",
+                dialog_title: "Certificate",
+                dialog_description: "Preview the original certificate or download the PDF.",
+                dialog_download: "Download certificate",
+                dialog_open: "Open PDF in new tab"
+            }
+        };
+
+        const languageSelect = document.querySelector("#languageSelect");
+
+        function applyLanguage(language) {
+            const selected = translations[language] ? language : "id";
+            document.documentElement.lang = selected;
+            document.querySelectorAll("[data-i18n]").forEach((element) => {
+                const key = element.dataset.i18n;
+                const value = translations[selected][key];
+                if (!value) return;
+
+                if (["about_title", "projects_title", "contact_title"].includes(key)) {
+                    element.innerHTML = value;
+                } else if (element.classList.contains("jk-explore-btn") ||
+                           element.classList.contains("jk-text-link") ||
+                           element.classList.contains("jk-season-link") ||
+                           element.classList.contains("jk-certificate-action")) {
+                    element.firstChild.textContent = value + " ";
+                } else {
+                    element.textContent = value;
+                }
+            });
+
+            const description = document.querySelector('meta[name="description"]');
+            if (description) {
+                description.content = selected === "id"
+                    ? "Selamat datang di Java Keymond Studio."
+                    : "Welcome to Java Keymond Studio.";
+            }
+
+            languageSelect.value = selected;
+
+            localStorage.setItem("javakeymond-language", selected);
+        }
+
+        languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
+
+        applyLanguage(localStorage.getItem("javakeymond-language") || "id");
     </script>
 </body>
 </html>
