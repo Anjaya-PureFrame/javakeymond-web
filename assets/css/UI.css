@@ -255,6 +255,18 @@
 
 }
 
+.navbar ul li.nav-coming-soon::after
+{
+    display: none;
+}
+
+.navbar ul li.nav-coming-soon > a
+{
+    opacity: 0.58;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
 .navlinks
 {
     display:flex;
@@ -460,10 +472,12 @@ html.lenis {
   font-size: clamp(1rem, 1.8vw, 1.22rem);
   font-weight: 400;
   line-height: 1.65;
-  color: rgba(244, 241, 234, 0.9);
+  color: rgba(244, 241, 234, 0.72);
   max-width: 600px;
   margin: 0 0 8px 0;
-  text-shadow: 0 2px 12px rgba(24, 21, 19, 0.5);
+  text-shadow: 0 2px 12px rgba(24, 21, 19, 0.32);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 /* Tombol Explore (Warm Ivory Paper Style) */

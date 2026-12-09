@@ -549,6 +549,17 @@
       background-color: #D8CFC2;
     }
 
+    .lis-polaroid-illustration {
+      height: 135px;
+      aspect-ratio: auto;
+      margin-bottom: 0;
+      filter: sepia(0.22) contrast(1.05);
+    }
+
+    .lis-polaroid-illustration[hidden] {
+      display: none;
+    }
+
     .lis-polaroid-caption {
       font-family: var(--lis-hand-font);
       font-size: 1.08rem;
@@ -731,6 +742,26 @@
         <!-- Foto Polaroid Kecil -->
         <div class="lis-polaroid-card">
           <img src="../assets/images/mainpage1.jpg" alt="Project preview" class="lis-polaroid-img" id="polaroidImg" onerror="this.style.background='#D8CFC2'">
+          <div class="jk-project-visual jk-project-visual-web lis-polaroid-illustration" id="polaroidWebIllustration" aria-hidden="true" hidden>
+            <span class="jk-project-browser">
+              <span class="jk-project-browser-bar"></span>
+              <span class="jk-project-browser-content">
+                <span class="jk-project-preview-label">LOST &amp; FOUND</span>
+                <span class="jk-project-preview-line"></span>
+                <span class="jk-project-preview-line jk-project-preview-line-short"></span>
+                <span class="jk-project-preview-button">REPORT AN ITEM</span>
+              </span>
+            </span>
+          </div>
+          <div class="jk-project-visual jk-project-visual-app lis-polaroid-illustration" id="polaroidAppIllustration" aria-hidden="true" hidden>
+            <span class="jk-project-phone">
+              <span class="jk-project-app-content">
+                <span class="jk-project-app-label">IGC · INDONESIA</span>
+                <span class="jk-project-app-weather">28° <span>Cloudy</span></span>
+                <span class="jk-project-app-alert"><i class="fa-solid fa-house-crack" aria-hidden="true"></i> Earthquake updates</span>
+              </span>
+            </span>
+          </div>
           <span class="lis-polaroid-caption" id="polaroidCaption">October — Old Station Platform</span>
         </div>
       </div>
@@ -845,7 +876,8 @@
         paperDesc2: "Users can manage reports, track search status, and help reunite owners with the people who found their belongings.",
         menuDescription: "A centralized platform for reporting, tracking, and recovering items lost or found around campus.",
         polaroidImg: "../assets/images/mainpage3.jpg",
-        polaroidCaption: "Dusk — The Old Water Tower",
+        illustration: "web",
+        polaroidCaption: "Lost & Found — Campus Platform",
         checklist: [
           "☑ Report a lost or found item",
           "☑ View and update report statuses",
@@ -862,7 +894,7 @@
           paperDesc1: "Lost & Found System adalah platform web untuk melaporkan barang yang hilang atau ditemukan di lingkungan kampus.",
           paperDesc2: "Pengguna dapat mengelola laporan, memantau status pencarian, dan membantu mempertemukan pemilik dengan orang yang menemukan barangnya.",
           menuDescription: "Platform terpusat untuk melaporkan, melacak, dan menemukan kembali barang hilang di kampus.",
-          polaroidCaption: "Senja — Menara Air Tua",
+          polaroidCaption: "Lost & Found — Platform Kampus",
           checklist: [
             "☑ Laporkan barang hilang atau ditemukan",
             "☑ Lihat dan perbarui status laporan",
@@ -883,7 +915,8 @@
         paperDesc2: "Users can view event locations, earthquake details, weather forecasts, and important alerts through a clear, easy-to-use interface.",
         menuDescription: "An app providing real-time earthquake updates and weather information across Indonesia.",
         polaroidImg: "../assets/images/Background1.jpg",
-        polaroidCaption: "IGC — Indonesia",
+        illustration: "app",
+        polaroidCaption: "IGC — Earthquake & Weather",
         checklist: [
           "☑ Monitor the latest earthquake information",
           "☑ View weather forecasts",
@@ -901,6 +934,7 @@
           paperDesc1: "IGC adalah aplikasi informasi yang menyediakan pembaruan gempa dan cuaca secara real-time berdasarkan data resmi di Indonesia.",
           paperDesc2: "Pengguna dapat melihat lokasi kejadian, detail gempa, prakiraan cuaca, dan peringatan penting melalui antarmuka yang ringkas dan mudah digunakan.",
           menuDescription: "Aplikasi yang menyajikan informasi gempa dan cuaca secara real-time di seluruh Indonesia.",
+          polaroidCaption: "IGC — Gempa & Cuaca",
           checklist: [
             "☑ Pantau informasi gempa terkini",
             "☑ Lihat prakiraan cuaca",
@@ -992,7 +1026,13 @@
         document.getElementById('paperStamp').textContent = data.paperStamp;
         document.getElementById('paperDesc1').textContent = data.paperDesc1;
         document.getElementById('paperDesc2').textContent = data.paperDesc2;
-        document.getElementById('polaroidImg').src = data.polaroidImg;
+        const polaroidImage = document.getElementById('polaroidImg');
+        const webIllustration = document.getElementById('polaroidWebIllustration');
+        const appIllustration = document.getElementById('polaroidAppIllustration');
+        polaroidImage.src = data.polaroidImg;
+        polaroidImage.hidden = Boolean(data.illustration);
+        webIllustration.hidden = data.illustration !== 'web';
+        appIllustration.hidden = data.illustration !== 'app';
         document.getElementById('polaroidCaption').textContent = data.polaroidCaption;
         document.getElementById('paperFootnote').textContent = data.footnote;
 
