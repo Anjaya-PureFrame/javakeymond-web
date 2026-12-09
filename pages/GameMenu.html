@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -642,16 +642,16 @@
        3. KONTAINER UTAMA GAME MENU (JURNAL & STICKY NOTE)
        ======================================================================== -->
   <main class="lis-game-menu-wrapper" data-aos="fade-down">
-    <header class="lis-top-dashboard" aria-label="Dashboard Statistik Proyek">
+    <header class="lis-top-dashboard" aria-label="Project statistics dashboard">
       <div class="dashboard-counter-box">
         <div class="dashboard-stamp-icon" aria-hidden="true">🏆</div>
         <div class="dashboard-info">
-          <h2>COMPLETED PROJECT ARCHIVE</h2>
-          <p>Total: <span id="totalCompletedCount" aria-live="polite">4 Done</span> (<span id="activeFilterLabel">All categories</span>)</p>
+          <h2 id="archiveTitle">COMPLETED PROJECT ARCHIVE</h2>
+          <p><span id="totalLabel">Total</span>: <span id="totalCompletedCount" aria-live="polite">4 Done</span> (<span id="activeFilterLabel">All categories</span>)</p>
         </div>
       </div>
 
-      <nav class="dashboard-filters" aria-label="Filter Kategori Proyek">
+      <nav class="dashboard-filters" aria-label="Project category filters">
         <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">🌟 All (4)</button>
         <button type="button" class="filter-chip" data-filter="game" aria-pressed="false">🎮 Games (2)</button>
         <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">💻 Website (1)</button>
@@ -665,18 +665,18 @@
       <!-- Kartu Judul Arsip -->
       <div class="lis-archive-header">
         <h1>JAVA KEYMOND — ARCHIVE PROJECT</h1>
-        <span>A complete track record of my past projects.</span>
+        <span id="archiveDescription">A complete track record of my past projects.</span>
       </div>
 
       <!-- Sticky Note Kuning Lembut (Catatan Pemilihan) -->
       <div class="game-sticky-note" id="stickyNoteCard">
         <div class="sticky-note-header">
-          <h3 class="sticky-note-title">📌 What's New?</h3>
+          <h3 class="sticky-note-title" id="stickyTitle">📌 What's New?</h3>
           <span class="sticky-status-badge" id="stickyStatus">Project 01 • Game</span>
         </div>
         <p class="sticky-note-quote" id="stickyQuote">
           Before The Goodbye
-          Sebuah pengalaman cerita interaktif berbasis browser dengan pilihan pemain yang membentuk alur, hubungan karakter, dan akhir cerita.
+          Before The Goodbye is a browser-based interactive story where player choices shape the plot, character relationships, and multiple endings.
         </p>
         <div class="sticky-meta-row">
           <span id="stickyChoices">✎ 4 Projects completed</span>
@@ -685,26 +685,26 @@
       </div>
 
       <!-- Daftar Tombol Pilihan Project -->
-      <nav class="lis-menu-list" aria-label="Daftar Project">
+      <nav class="lis-menu-list" aria-label="Project list">
         <button type="button" class="lis-menu-btn active" data-chapter="autumn" data-category="game">
-          01. Before The Goodbye
+          <span class="lis-menu-title">01. Before The Goodbye</span>
           <small>A browser-based story game where player choices dynamically shape the plot, character relationships, and multiple unique endings.</small>
         </button>
 
         <button type="button" class="lis-menu-btn" data-chapter="morning" data-category="game">
-          02. Embun Pagi &amp; Kopi Hangat
-          <small>Project coming soon.</small>
+          <span class="lis-menu-title">02. Embun Pagi &amp; Kopi Hangat</span>
+          <small>A new story game currently in development.</small>
         </button>
 
         <button type="button" class="lis-menu-btn" data-chapter="evening" data-category="web">
-          03. Lost & Found System
+          <span class="lis-menu-title">03. Lost & Found System</span>
           <small>A centralized web platform designed to streamline reporting, tracking, and recovering lost items across the university campus.
           </small>
         </button>
 
         <button type="button" class="lis-menu-btn" data-chapter="night" data-category="app">
-          04. IGC - Information Gempa & Cuaca
-          <small>A live weather tracking platform powered by official BMKG data, delivering accurate forecasts and severe weather alerts across Indonesia.</small>
+          <span class="lis-menu-title">04. IGC - Earthquake &amp; Weather Information</span>
+          <small>An application providing real-time earthquake updates and weather information across Indonesia.</small>
         </button>
       </nav>
 
@@ -715,37 +715,37 @@
 
       <div class="paper-top-meta">
         <h2 class="lis-title-label" id="paperTitle">Project 1: Before The Goodbye</h2>
-        <span class="paper-stamp" id="paperStamp">MEMORI #01</span>
+        <span class="paper-stamp" id="paperStamp">MEMORY #01</span>
       </div>
 
       <div class="paper-body-grid">
         <div class="paper-story-text">
           <p id="paperDesc1">
-            Before The Goodbye adalah game cerita interaktif berbasis browser yang mengajak pemain menelusuri pesan misterius di loker kayu sebuah stasiun lama.
+            Before The Goodbye is a browser-based interactive story game that invites players to investigate a mysterious message inside an old station locker.
           </p>
           <p id="paperDesc2">
-            Setiap pilihan mengubah hubungan antar karakter, arah penyelidikan, dan akhir cerita yang dapat ditemukan pemain.
+            Every choice shapes character relationships, the direction of the investigation, and the story's possible endings.
           </p>
         </div>
 
         <!-- Foto Polaroid Kecil -->
         <div class="lis-polaroid-card">
-          <img src="../assets/images/mainpage1.jpg" alt="Cuplikan project" class="lis-polaroid-img" id="polaroidImg" onerror="this.style.background='#D8CFC2'">
-          <span class="lis-polaroid-caption" id="polaroidCaption">Oktober — Peron Lama</span>
+          <img src="../assets/images/mainpage1.jpg" alt="Project preview" class="lis-polaroid-img" id="polaroidImg" onerror="this.style.background='#D8CFC2'">
+          <span class="lis-polaroid-caption" id="polaroidCaption">October — Old Station Platform</span>
         </div>
       </div>
 
       <!-- Checklist Sketsa Pulpen -->
       <ul class="lis-sketch-checklist" id="paperChecklist">
-        <li>☑ Temukan kunci loker di ruang arsip sekolah</li>
-        <li>☑ Periksa foto polaroid di balik sampul jurnal</li>
-        <li>☐ Tentukan pilihan dialog bersama Aruna di jembatan</li>
+        <li>☑ Investigate the mysterious station message</li>
+        <li>☑ Make choices that shape the story</li>
+        <li>☐ Discover one of the possible endings</li>
       </ul>
 
       <!-- Tombol Mulai & Catatan Kaki -->
       <div class="paper-action-footer">
-        <span class="paper-hand-note" id="paperFootnote">~ Ditulis dengan tinta cokelat • Simpan otomatis aktif</span>
-        <button type="button" class="lis-play-btn" id="startChapterBtn">▶ Buka Project</button>
+        <span class="paper-hand-note" id="paperFootnote">~ Interactive story • Multiple paths and endings</span>
+        <button type="button" class="lis-play-btn" id="startChapterBtn">▶ Open Project</button>
       </div>
 
     </section>
@@ -758,76 +758,156 @@
   <script>
     const chaptersData = {
       autumn: {
+        menuTitle: "01. Before The Goodbye",
         stickyStatus: "Project 01 • Game",
-        stickyQuote: "\"Before The Goodbye adalah pengalaman cerita interaktif berbasis browser, dengan pilihan pemain yang membentuk alur, hubungan karakter, dan beberapa akhir cerita.\"",
-        stickyChoices: "✎ Cerita interaktif",
+        stickyQuote: "\"Before The Goodbye is a browser-based interactive story where player choices shape the plot, character relationships, and multiple endings.\"",
+        stickyChoices: "✎ Interactive story",
         stickyLocation: "📍 Browser",
         paperTitle: "Project 1: Before The Goodbye",
-        paperStamp: "MEMORI #01",
-        paperDesc1: "Before The Goodbye adalah game cerita interaktif berbasis browser yang mengajak pemain menelusuri pesan misterius di loker kayu sebuah stasiun lama.",
-        paperDesc2: "Setiap pilihan mengubah hubungan antar karakter, arah penyelidikan, dan akhir cerita yang dapat ditemukan pemain.",
+        paperStamp: "MEMORY #01",
+        paperDesc1: "Before The Goodbye is a browser-based interactive story game that invites players to investigate a mysterious message inside an old station locker.",
+        paperDesc2: "Every choice shapes character relationships, the direction of the investigation, and the story's possible endings.",
+        menuDescription: "A browser-based story game where player choices shape the plot, character relationships, and multiple endings.",
         polaroidImg: "../assets/images/mainpage1.jpg",
-        polaroidCaption: "Oktober — Peron Lama",
+        polaroidCaption: "October — Old Station Platform",
         checklist: [
-          "☑ Menelusuri pesan misterius di stasiun",
-          "☑ Membuat pilihan yang memengaruhi alur cerita",
-          "☐ Menemukan salah satu akhir cerita"
+          "☑ Investigate the mysterious station message",
+          "☑ Make choices that shape the story",
+          "☐ Discover one of the possible endings"
         ],
-        footnote: "~ Game interaktif • Beberapa jalur dan akhir cerita"
+        footnote: "~ Interactive story • Multiple paths and endings",
+        id: {
+          menuTitle: "01. Before The Goodbye",
+          stickyStatus: "Project 01 • Game",
+          stickyQuote: "\"Before The Goodbye adalah cerita interaktif berbasis browser dengan pilihan yang membentuk alur, hubungan karakter, dan berbagai akhir cerita.\"",
+          stickyChoices: "✎ Cerita interaktif",
+          stickyLocation: "📍 Browser",
+          paperStamp: "MEMORI #01",
+          paperDesc1: "Before The Goodbye adalah game cerita interaktif berbasis browser yang mengajak pemain menyelidiki pesan misterius di dalam loker stasiun tua.",
+          paperDesc2: "Setiap pilihan memengaruhi hubungan antar karakter, arah penyelidikan, dan berbagai akhir cerita.",
+          menuDescription: "Game cerita berbasis browser dengan pilihan pemain yang membentuk alur, hubungan karakter, dan berbagai akhir cerita.",
+          polaroidCaption: "Oktober — Peron Stasiun Lama",
+          checklist: [
+            "☑ Selidiki pesan misterius di stasiun",
+            "☑ Buat pilihan yang membentuk cerita",
+            "☐ Temukan salah satu akhir cerita"
+          ],
+          footnote: "~ Cerita interaktif • Berbagai alur dan akhir cerita"
+        }
       },
       morning: {
+        menuTitle: "02. Embun Pagi & Kopi Hangat",
         stickyStatus: "Project 02 • Game",
-        stickyQuote: "\"Embun Pagi & Kopi Hangat sedang dikembangkan sebagai project game baru. Detail cerita dan fitur gameplay akan dirilis di kemudian hari.\"",
-        stickyChoices: "✎ Dalam pengembangan",
+        stickyQuote: "\"Embun Pagi & Kopi Hangat is a new story game currently in development. More details about its story and gameplay will be shared soon.\"",
+        stickyChoices: "✎ In development",
         stickyLocation: "📍 Java Keymond",
         paperTitle: "Project 2: Embun Pagi & Kopi Hangat",
-        paperStamp: "MEMORI #02",
-        paperDesc1: "Embun Pagi & Kopi Hangat adalah project game yang saat ini masih dalam tahap pengembangan.",
-        paperDesc2: "Cerita, visual, dan mekanisme permainannya sedang disiapkan untuk menghadirkan pengalaman yang hangat dan bertema kehidupan sehari-hari.",
+        paperStamp: "MEMORY #02",
+        paperDesc1: "Embun Pagi & Kopi Hangat is a story game currently in development.",
+        paperDesc2: "Its story, visuals, and gameplay are being created to offer a warm experience inspired by everyday life.",
+        menuDescription: "A new story game currently in development.",
         polaroidImg: "../assets/images/mainpage2.jpg",
-        polaroidCaption: "07:15 — Sudut Kedai",
+        polaroidCaption: "07:15 — The Corner Café",
         checklist: [
-          "☐ Tentukan konsep cerita",
-          "☐ Rancang pengalaman gameplay",
-          "☐ Selesaikan aset visual dan rilis project"
+          "☐ Develop the story concept",
+          "☐ Design the gameplay experience",
+          "☐ Complete the visual assets and prepare for release"
         ],
-        footnote: "~ Project coming soon • Pembaruan akan diumumkan"
+        footnote: "~ Coming soon • More updates to follow",
+        id: {
+          menuTitle: "02. Embun Pagi & Kopi Hangat",
+          stickyStatus: "Project 02 • Game",
+          stickyQuote: "\"Embun Pagi & Kopi Hangat adalah game cerita baru yang sedang dikembangkan. Detail cerita dan gameplay akan diumumkan nanti.\"",
+          stickyChoices: "✎ Dalam pengembangan",
+          stickyLocation: "📍 Java Keymond",
+          paperStamp: "MEMORI #02",
+          paperDesc1: "Embun Pagi & Kopi Hangat adalah game cerita yang sedang dalam tahap pengembangan.",
+          paperDesc2: "Cerita, visual, dan gameplay-nya disiapkan untuk menghadirkan pengalaman hangat yang terinspirasi dari kehidupan sehari-hari.",
+          menuDescription: "Game cerita baru yang sedang dalam tahap pengembangan.",
+          polaroidCaption: "07:15 — Sudut Kedai",
+          checklist: [
+            "☐ Kembangkan konsep cerita",
+            "☐ Rancang pengalaman bermain",
+            "☐ Selesaikan aset visual dan siapkan rilis"
+          ],
+          footnote: "~ Segera hadir • Nantikan pembaruan berikutnya"
+        }
       },
       evening: {
+        menuTitle: "03. Lost & Found System",
         stickyStatus: "Project 03 • Website",
-        stickyQuote: "\"Lost & Found System memusatkan pelaporan dan pencarian barang hilang agar proses pengajuan serta pemulihan barang menjadi lebih mudah dan teratur.\"",
-        stickyChoices: "✎ Sistem pelaporan",
-        stickyLocation: "📍 Lingkungan kampus",
+        stickyQuote: "\"Lost & Found System streamlines campus lost-and-found reporting, helping people track items and reunite them with their owners.\"",
+        stickyChoices: "✎ Reporting system",
+        stickyLocation: "📍 University campus",
         paperTitle: "Project 3: Lost & Found System",
-        paperStamp: "MEMORI #03",
-        paperDesc1: "Lost & Found System adalah platform website untuk melaporkan barang yang hilang maupun ditemukan di lingkungan kampus.",
-        paperDesc2: "Pengguna dapat mengelola laporan, melihat status pencarian, dan mempertemukan pemilik barang dengan pihak yang menemukan barang tersebut.",
+        paperStamp: "MEMORY #03",
+        paperDesc1: "Lost & Found System is a web platform for reporting items lost or found around a university campus.",
+        paperDesc2: "Users can manage reports, track search status, and help reunite owners with the people who found their belongings.",
+        menuDescription: "A centralized platform for reporting, tracking, and recovering items lost or found around campus.",
         polaroidImg: "../assets/images/mainpage3.jpg",
-        polaroidCaption: "Senja — Menara Air",
+        polaroidCaption: "Dusk — The Old Water Tower",
         checklist: [
-          "☑ Melaporkan barang hilang atau ditemukan",
-          "☑ Melihat dan memperbarui status laporan",
-          "☐ Memudahkan proses pengembalian barang"
+          "☑ Report a lost or found item",
+          "☑ View and update report statuses",
+          "☐ Help return items to their owners"
         ],
-        footnote: "~ Platform kampus • Pelaporan barang terpusat"
+        footnote: "~ Campus platform • Centralized item reporting",
+        id: {
+          menuTitle: "03. Lost & Found System",
+          stickyStatus: "Project 03 • Website",
+          stickyQuote: "\"Lost & Found System memudahkan pelaporan barang hilang dan ditemukan di kampus, serta membantu melacak barang dan mengembalikannya kepada pemilik.\"",
+          stickyChoices: "✎ Sistem pelaporan",
+          stickyLocation: "📍 Lingkungan kampus",
+          paperStamp: "MEMORI #03",
+          paperDesc1: "Lost & Found System adalah platform web untuk melaporkan barang yang hilang atau ditemukan di lingkungan kampus.",
+          paperDesc2: "Pengguna dapat mengelola laporan, memantau status pencarian, dan membantu mempertemukan pemilik dengan orang yang menemukan barangnya.",
+          menuDescription: "Platform terpusat untuk melaporkan, melacak, dan menemukan kembali barang hilang di kampus.",
+          polaroidCaption: "Senja — Menara Air Tua",
+          checklist: [
+            "☑ Laporkan barang hilang atau ditemukan",
+            "☑ Lihat dan perbarui status laporan",
+            "☐ Bantu kembalikan barang kepada pemiliknya"
+          ],
+          footnote: "~ Platform kampus • Pelaporan barang terpusat"
+        }
       },
       night: {
-        stickyStatus: "Project 04 • Aplikasi",
-        stickyQuote: "\"IGC memantau informasi gempa bumi dan cuaca secara terkini untuk membantu pengguna mengikuti kondisi di berbagai wilayah Indonesia.\"",
-        stickyChoices: "✎ Informasi real-time",
-        stickyLocation: "📍 Seluruh Indonesia",
-        paperTitle: "Project 4: IGC - Information Gempa & Cuaca",
+        menuTitle: "04. IGC - Earthquake & Weather Information",
+        stickyStatus: "Project 04 • App",
+        stickyQuote: "\"IGC provides real-time earthquake and weather information to help users stay informed about conditions across Indonesia.\"",
+        stickyChoices: "✎ Real-time information",
+        stickyLocation: "📍 Across Indonesia",
+        paperTitle: "Project 4: IGC - Earthquake & Weather Information",
         paperStamp: "DONE #04",
-        paperDesc1: "IGC adalah aplikasi informasi gempa dan cuaca yang menyajikan pembaruan kondisi alam secara real-time berdasarkan data resmi di Indonesia.",
-        paperDesc2: "Pengguna dapat melihat lokasi kejadian, detail gempa, perkiraan cuaca, dan peringatan penting melalui antarmuka yang ringkas dan mudah dipahami.",
+        paperDesc1: "IGC is an information app that provides real-time earthquake and weather updates based on official data for Indonesia.",
+        paperDesc2: "Users can view event locations, earthquake details, weather forecasts, and important alerts through a clear, easy-to-use interface.",
+        menuDescription: "An app providing real-time earthquake updates and weather information across Indonesia.",
         polaroidImg: "../assets/images/Background1.jpg",
         polaroidCaption: "IGC — Indonesia",
         checklist: [
-          "☑ Memantau informasi gempa terkini",
-          "☑ Menampilkan prakiraan cuaca",
-          "☑ Menyediakan peringatan kondisi darurat"
+          "☑ Monitor the latest earthquake information",
+          "☑ View weather forecasts",
+          "☑ Receive important emergency alerts"
         ],
-        footnote: "~ Aplikasi real-time • Berbasis lokasi Indonesia"
+        footnote: "~ Real-time app • Location-based information for Indonesia",
+        id: {
+          menuTitle: "04. IGC - Information Gempa & Cuaca",
+          stickyStatus: "Project 04 • Aplikasi",
+          stickyQuote: "\"IGC menyediakan informasi gempa dan cuaca secara real-time agar pengguna dapat mengikuti kondisi di berbagai wilayah Indonesia.\"",
+          stickyChoices: "✎ Informasi real-time",
+          stickyLocation: "📍 Seluruh Indonesia",
+          paperTitle: "Project 4: IGC - Information Gempa & Cuaca",
+          paperStamp: "SELESAI #04",
+          paperDesc1: "IGC adalah aplikasi informasi yang menyediakan pembaruan gempa dan cuaca secara real-time berdasarkan data resmi di Indonesia.",
+          paperDesc2: "Pengguna dapat melihat lokasi kejadian, detail gempa, prakiraan cuaca, dan peringatan penting melalui antarmuka yang ringkas dan mudah digunakan.",
+          menuDescription: "Aplikasi yang menyajikan informasi gempa dan cuaca secara real-time di seluruh Indonesia.",
+          checklist: [
+            "☑ Pantau informasi gempa terkini",
+            "☑ Lihat prakiraan cuaca",
+            "☑ Terima peringatan darurat penting"
+          ],
+          footnote: "~ Aplikasi real-time • Informasi berbasis lokasi di Indonesia"
+        }
       }
     };
 
@@ -835,12 +915,62 @@
     const filterChips = document.querySelectorAll('.filter-chip');
     const activeFilterLabel = document.getElementById('activeFilterLabel');
     const totalCompletedCount = document.getElementById('totalCompletedCount');
-    const filterLabels = {
-      all: 'Semua Kategori',
-      game: 'Kategori Game',
-      web: 'Kategori Web',
-      app: 'Kategori Aplikasi'
+    const currentLanguage = localStorage.getItem('javakeymond-language') === 'id' ? 'id' : 'en';
+    const languageLabels = {
+      en: {
+        filters: { all: 'All categories', game: 'Games', web: 'Website', app: 'Apps' },
+        chipLabels: { all: 'All', game: 'Games', web: 'Website', app: 'Apps' },
+        completed: 'Done',
+        total: 'Total',
+        archiveTitle: 'COMPLETED PROJECT ARCHIVE',
+        archiveDescription: 'A complete track record of my past projects.',
+        stickyTitle: "📌 What's New?",
+        openProject: 'Open Project'
+      },
+      id: {
+        filters: { all: 'Semua kategori', game: 'Game', web: 'Website', app: 'Aplikasi' },
+        chipLabels: { all: 'Semua', game: 'Game', web: 'Website', app: 'Aplikasi' },
+        completed: 'Selesai',
+        total: 'Total',
+        archiveTitle: 'ARSIP PROYEK SELESAI',
+        archiveDescription: 'Catatan lengkap proyek yang telah saya kerjakan.',
+        stickyTitle: '📌 Terbaru?',
+        openProject: 'Buka Project'
+      }
     };
+    const filterLabels = languageLabels[currentLanguage].filters;
+    const filterIcons = { all: '🌟', game: '🎮', web: '💻', app: '📱' };
+
+    document.documentElement.lang = currentLanguage;
+    document.getElementById('totalLabel').textContent = languageLabels[currentLanguage].total;
+    document.getElementById('archiveTitle').textContent = languageLabels[currentLanguage].archiveTitle;
+    document.getElementById('archiveDescription').textContent = languageLabels[currentLanguage].archiveDescription;
+    document.getElementById('stickyTitle').textContent = languageLabels[currentLanguage].stickyTitle;
+    document.getElementById('startChapterBtn').textContent = `▶ ${languageLabels[currentLanguage].openProject}`;
+    activeFilterLabel.textContent = filterLabels.all;
+    totalCompletedCount.textContent = `${menuButtons.length} ${languageLabels[currentLanguage].completed}`;
+
+    filterChips.forEach((chip) => {
+      const filter = chip.getAttribute('data-filter');
+      const count = Array.from(menuButtons).filter((button) => (
+        filter === 'all' || button.getAttribute('data-category') === filter
+      )).length;
+      chip.textContent = `${filterIcons[filter]} ${languageLabels[currentLanguage].chipLabels[filter]} (${count})`;
+    });
+
+    function getChapterData(key) {
+      const chapter = chaptersData[key];
+      if (!chapter) return null;
+      return currentLanguage === 'id' ? { ...chapter, ...chapter.id } : chapter;
+    }
+
+    function updateMenuDescriptions() {
+      menuButtons.forEach((button) => {
+        const data = getChapterData(button.getAttribute('data-chapter'));
+        button.querySelector('.lis-menu-title').textContent = data.menuTitle;
+        button.querySelector('small').textContent = data.menuDescription;
+      });
+    }
 
     menuButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -848,7 +978,7 @@
         btn.classList.add('active');
 
         const key = btn.getAttribute('data-chapter');
-        const data = chaptersData[key];
+        const data = getChapterData(key);
         if (!data) return;
 
         // Perbarui Sticky Note Catatan Pemilihan
@@ -871,6 +1001,10 @@
         checklistEl.innerHTML = data.checklist.map(item => `<li>${item}</li>`).join('');
       });
     });
+
+    updateMenuDescriptions();
+    const initiallySelectedButton = document.querySelector('.lis-menu-btn.active');
+    if (initiallySelectedButton) initiallySelectedButton.click();
 
     filterChips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -898,7 +1032,7 @@
         });
 
         activeFilterLabel.textContent = label;
-        totalCompletedCount.textContent = `${visibleCount} Selesai`;
+        totalCompletedCount.textContent = `${visibleCount} ${languageLabels[currentLanguage].completed}`;
 
         const activeChapter = document.querySelector('.lis-menu-btn.active');
         if (activeChapter && activeChapter.hidden && firstVisibleButton) {
