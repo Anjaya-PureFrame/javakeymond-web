@@ -374,7 +374,7 @@
       padding-top: 8px;
     }
 
-    /* Daftar Tombol Pilihan Menu Bab */
+    /* Daftar Tombol Pilihan Project */
     .lis-menu-list {
       display: flex;
       flex-direction: column;
@@ -659,7 +659,7 @@
       </nav>
     </header>
 
-    <!-- KOLOM KIRI: Judul Arsip, Sticky Note Catatan Pemilihan & Daftar Bab -->
+    <!-- KOLOM KIRI: Judul Arsip, Sticky Note Catatan Pemilihan & Daftar Project -->
     <aside class="lis-left-column">
 
       <!-- Kartu Judul Arsip -->
@@ -672,11 +672,11 @@
       <div class="game-sticky-note" id="stickyNoteCard">
         <div class="sticky-note-header">
           <h3 class="sticky-note-title">📌 What's New?</h3>
-          <span class="sticky-status-badge" id="stickyStatus">Project 4 • Has been released</span>
+          <span class="sticky-status-badge" id="stickyStatus">Project 01 • Game</span>
         </div>
         <p class="sticky-note-quote" id="stickyQuote">
-          IGC — Earthquake & Weather Information
-          My latest completed web application that tracks seismic activity and weather conditions in real time, wrapped in a clean and user-friendly interface.
+          Before The Goodbye
+          Sebuah pengalaman cerita interaktif berbasis browser dengan pilihan pemain yang membentuk alur, hubungan karakter, dan akhir cerita.
         </p>
         <div class="sticky-meta-row">
           <span id="stickyChoices">✎ 4 Projects completed</span>
@@ -684,8 +684,8 @@
         </div>
       </div>
 
-      <!-- Daftar Tombol Pilihan Menu Bab -->
-      <nav class="lis-menu-list" aria-label="Daftar Bab Permainan">
+      <!-- Daftar Tombol Pilihan Project -->
+      <nav class="lis-menu-list" aria-label="Daftar Project">
         <button type="button" class="lis-menu-btn active" data-chapter="autumn" data-category="game">
           01. Before The Goodbye
           <small>A browser-based story game where player choices dynamically shape the plot, character relationships, and multiple unique endings.</small>
@@ -693,7 +693,7 @@
 
         <button type="button" class="lis-menu-btn" data-chapter="morning" data-category="game">
           02. Embun Pagi &amp; Kopi Hangat
-          <small>Cooming soon.</small>
+          <small>Project coming soon.</small>
         </button>
 
         <button type="button" class="lis-menu-btn" data-chapter="evening" data-category="web">
@@ -721,16 +721,16 @@
       <div class="paper-body-grid">
         <div class="paper-story-text">
           <p id="paperDesc1">
-            Sore itu langit berwarna jingga keemasan saat kamu membuka kembali buku jurnal yang tertinggal di bangku kayu dekat peron. Di sela-sela halamannya, terselip secarik foto lama dengan tulisan tangan yang hampir pudar.
+            Before The Goodbye adalah game cerita interaktif berbasis browser yang mengajak pemain menelusuri pesan misterius di loker kayu sebuah stasiun lama.
           </p>
           <p id="paperDesc2">
-            Di bab pembuka ini, kamu harus menelusuri jejak pengirim pesan, berbicara dengan penjaga toko buku tua, dan menentukan apakah rahasia tersebut harus disimpan atau diungkap kepada sahabatmu.
+            Setiap pilihan mengubah hubungan antar karakter, arah penyelidikan, dan akhir cerita yang dapat ditemukan pemain.
           </p>
         </div>
 
         <!-- Foto Polaroid Kecil -->
         <div class="lis-polaroid-card">
-          <img src="../assets/images/mainpage1.jpg" alt="Cuplikan Bab" class="lis-polaroid-img" id="polaroidImg" onerror="this.style.background='#D8CFC2'">
+          <img src="../assets/images/mainpage1.jpg" alt="Cuplikan project" class="lis-polaroid-img" id="polaroidImg" onerror="this.style.background='#D8CFC2'">
           <span class="lis-polaroid-caption" id="polaroidCaption">Oktober — Peron Lama</span>
         </div>
       </div>
@@ -745,7 +745,7 @@
       <!-- Tombol Mulai & Catatan Kaki -->
       <div class="paper-action-footer">
         <span class="paper-hand-note" id="paperFootnote">~ Ditulis dengan tinta cokelat • Simpan otomatis aktif</span>
-        <button type="button" class="lis-play-btn" id="startChapterBtn">▶ Mulai Bab Ini</button>
+        <button type="button" class="lis-play-btn" id="startChapterBtn">▶ Buka Project</button>
       </div>
 
     </section>
@@ -753,81 +753,81 @@
   </main>
 
   <!-- ========================================================================
-       4. LOGIKA JAVASCRIPT INTERAKSI MENU & PERGANTIAN BAB
+       4. LOGIKA JAVASCRIPT INTERAKSI MENU & PERGANTIAN PROJECT
        ======================================================================== -->
   <script>
     const chaptersData = {
       autumn: {
-        stickyStatus: "Bab 01 • Terbuka",
-        stickyQuote: "\"Angin musim gugur membawa kembali suara langkah kaki di lorong stasiun lama. Setiap keputusan kecil hari ini akan mengubah akhir cerita.\"",
-        stickyChoices: "✎ 4 Jejak Keputusan",
-        stickyLocation: "📍 Stasiun Keymond",
+        stickyStatus: "Project 01 • Game",
+        stickyQuote: "\"Before The Goodbye adalah pengalaman cerita interaktif berbasis browser, dengan pilihan pemain yang membentuk alur, hubungan karakter, dan beberapa akhir cerita.\"",
+        stickyChoices: "✎ Cerita interaktif",
+        stickyLocation: "📍 Browser",
         paperTitle: "Project 1: Before The Goodbye",
         paperStamp: "MEMORI #01",
-        paperDesc1: "Sore itu langit berwarna jingga keemasan saat kamu membuka kembali buku jurnal yang tertinggal di bangku kayu dekat peron. Di sela-sela halamannya, terselip secarik foto lama dengan tulisan tangan yang hampir pudar.",
-        paperDesc2: "Di bab pembuka ini, kamu harus menelusuri jejak pengirim pesan, berbicara dengan penjaga toko buku tua, dan menentukan apakah rahasia tersebut harus disimpan atau diungkap kepada sahabatmu.",
+        paperDesc1: "Before The Goodbye adalah game cerita interaktif berbasis browser yang mengajak pemain menelusuri pesan misterius di loker kayu sebuah stasiun lama.",
+        paperDesc2: "Setiap pilihan mengubah hubungan antar karakter, arah penyelidikan, dan akhir cerita yang dapat ditemukan pemain.",
         polaroidImg: "../assets/images/mainpage1.jpg",
         polaroidCaption: "Oktober — Peron Lama",
         checklist: [
-          "☑ Temukan kunci loker di ruang arsip sekolah",
-          "☑ Periksa foto polaroid di balik sampul jurnal",
-          "☐ Tentukan pilihan dialog bersama Aruna di jembatan"
+          "☑ Menelusuri pesan misterius di stasiun",
+          "☑ Membuat pilihan yang memengaruhi alur cerita",
+          "☐ Menemukan salah satu akhir cerita"
         ],
-        footnote: "~ Ditulis saat daun berguguran • Simpan otomatis aktif"
+        footnote: "~ Game interaktif • Beberapa jalur dan akhir cerita"
       },
       morning: {
-        stickyStatus: "Bab 02 • Terbuka",
-        stickyQuote: "\"Cahaya pagi menembus jendela kaca kedai kopi. Kadang kebenaran justru terdengar paling jelas dalam obrolan yang tampak biasa.\"",
-        stickyChoices: "✎ 5 Jejak Keputusan",
-        stickyLocation: "📍 Kedai Kopi Lentera",
+        stickyStatus: "Project 02 • Game",
+        stickyQuote: "\"Embun Pagi & Kopi Hangat sedang dikembangkan sebagai project game baru. Detail cerita dan fitur gameplay akan dirilis di kemudian hari.\"",
+        stickyChoices: "✎ Dalam pengembangan",
+        stickyLocation: "📍 Java Keymond",
         paperTitle: "Project 2: Embun Pagi & Kopi Hangat",
         paperStamp: "MEMORI #02",
-        paperDesc1: "Embun pagi masih menempel di kaca jendela ketika kamu menemukan petunjuk kedua di balik struk pembelian kopi. Seseorang telah menuliskan koordinat pertemuan menggunakan pena bertinta cokelat.",
-        paperDesc2: "Susun potongan petunjuk dari warga sekitar, dengarkan kaset rekaman yang kamu temukan kemarin sore, dan pilih siapa yang layak kamu percayai.",
+        paperDesc1: "Embun Pagi & Kopi Hangat adalah project game yang saat ini masih dalam tahap pengembangan.",
+        paperDesc2: "Cerita, visual, dan mekanisme permainannya sedang disiapkan untuk menghadirkan pengalaman yang hangat dan bertema kehidupan sehari-hari.",
         polaroidImg: "../assets/images/mainpage2.jpg",
         polaroidCaption: "07:15 — Sudut Kedai",
         checklist: [
-          "☑ Dengarkan kaset pita #02 di pemutar musik tua",
-          "☐ Bandingkan tulisan tangan pada surat dan buku tamu",
-          "☐ Temui saksi mata di taman sebelum pukul sembilan"
+          "☐ Tentukan konsep cerita",
+          "☐ Rancang pengalaman gameplay",
+          "☐ Selesaikan aset visual dan rilis project"
         ],
-        footnote: "~ Aroma kopi & kertas basah • 2 cabang cerita tersedia"
+        footnote: "~ Project coming soon • Pembaruan akan diumumkan"
       },
       evening: {
-        stickyStatus: "Bab 03 • Terbuka",
-        stickyQuote: "\"Lampu jalan mulai menyala satu per satu. Bayangan memanjang di trotoar, mengingatkan bahwa waktu kita tidak banyak lagi.\"",
-        stickyChoices: "✎ 6 Jejak Keputusan",
-        stickyLocation: "📍 Menara Air Tua",
+        stickyStatus: "Project 03 • Website",
+        stickyQuote: "\"Lost & Found System memusatkan pelaporan dan pencarian barang hilang agar proses pengajuan serta pemulihan barang menjadi lebih mudah dan teratur.\"",
+        stickyChoices: "✎ Sistem pelaporan",
+        stickyLocation: "📍 Lingkungan kampus",
         paperTitle: "Project 3: Lost & Found System",
         paperStamp: "MEMORI #03",
-        paperDesc1: "Menjelang malam, langkahmu membawamu menuju kawasan menara air di tepi kota. Di dinding bata yang terkelupas, terdapat mural sketsa yang persis sama dengan gambar di halaman terakhir jurnalmu.",
-        paperDesc2: "Keputusan yang kamu ambil di bab sebelumnya akan menentukan siapa yang datang membantumu membuka pintu ruang bawah tanah.",
+        paperDesc1: "Lost & Found System adalah platform website untuk melaporkan barang yang hilang maupun ditemukan di lingkungan kampus.",
+        paperDesc2: "Pengguna dapat mengelola laporan, melihat status pencarian, dan mempertemukan pemilik barang dengan pihak yang menemukan barang tersebut.",
         polaroidImg: "../assets/images/mainpage3.jpg",
         polaroidCaption: "Senja — Menara Air",
         checklist: [
-          "☑ Pecahkan teka-teki simbol pada sketsa mural",
-          "☐ Gunakan senter untuk memeriksa celah tangga kayu",
-          "☐ Putuskan untuk memanggil bantuan atau masuk sendiri"
+          "☑ Melaporkan barang hilang atau ditemukan",
+          "☑ Melihat dan memperbarui status laporan",
+          "☐ Memudahkan proses pengembalian barang"
         ],
-        footnote: "~ Jangan lupa periksa halaman balik jurnal • Bab Krusial"
+        footnote: "~ Platform kampus • Pelaporan barang terpusat"
       },
       night: {
-        stickyStatus: "IGC — Earthquake & Weather Information",
-        stickyQuote: "\"My latest completed web application that tracks seismic activity and weather conditions in real time, wrapped in a clean and user-friendly interface.\"",
-        stickyChoices: "✎ Pilihan Akhir",
-        stickyLocation: "📍 By Jaya Ramanda",
-        paperTitle: "Project 4: IGC - Earthquake & Weather",
+        stickyStatus: "Project 04 • Aplikasi",
+        stickyQuote: "\"IGC memantau informasi gempa bumi dan cuaca secara terkini untuk membantu pengguna mengikuti kondisi di berbagai wilayah Indonesia.\"",
+        stickyChoices: "✎ Informasi real-time",
+        stickyLocation: "📍 Seluruh Indonesia",
+        paperTitle: "Project 4: IGC - Information Gempa & Cuaca",
         paperStamp: "DONE #04",
-        paperDesc1: "Jarum jam menunjukkan pukul dua belas tepat ketika pemancar radio tua di loteng kembali menyala. Suara dari masa lalu akhirnya menjawab seluruh pertanyaan yang tertulis di buku catatanmu.",
-        paperDesc2: "Inilah lembar terakhir dari perjalananmu di Java Keymond. Pilih kalimat penutup yang akan disiarkan ke seluruh kota.",
+        paperDesc1: "IGC adalah aplikasi informasi gempa dan cuaca yang menyajikan pembaruan kondisi alam secara real-time berdasarkan data resmi di Indonesia.",
+        paperDesc2: "Pengguna dapat melihat lokasi kejadian, detail gempa, perkiraan cuaca, dan peringatan penting melalui antarmuka yang ringkas dan mudah dipahami.",
         polaroidImg: "../assets/images/Background1.jpg",
-        polaroidCaption: "00:00 — Frekuensi 98.4 FM",
+        polaroidCaption: "IGC — Indonesia",
         checklist: [
-          "☐ Satukan keempat potongan foto polaroid di meja siaran",
-          "☐ Putar rekaman pengakuan atau hapus selamanya",
-          "☐ Tulis halaman terakhir di buku jurnal Java Keymond"
+          "☑ Memantau informasi gempa terkini",
+          "☑ Menampilkan prakiraan cuaca",
+          "☑ Menyediakan peringatan kondisi darurat"
         ],
-        footnote: "~ Akhir dari buku catatan • Setiap pilihan meninggalkan jejak"
+        footnote: "~ Aplikasi real-time • Berbasis lokasi Indonesia"
       }
     };
 
