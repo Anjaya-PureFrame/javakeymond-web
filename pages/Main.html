@@ -220,7 +220,7 @@
                     </span>
                     <span class="jk-certificate-provider">GOOGLE</span>
                     <span class="jk-certificate-title">Google Certificate</span>
-                    <span class="jk-certificate-description" data-i18n="certificate1_description">A learning certificate issued by Google. Open the document to see the program and achievement details.</span>
+                    <span class="jk-certificate-description" data-i18n="certificate1_description">A certificate demonstrating the knowledge, skills, and basic competencies required to work with Google AI. Open the document to see the program and achievement details.</span>
                     <span class="jk-certificate-action" data-i18n="certificate_preview">Preview certificate <span aria-hidden="true">↗</span></span>
                 </button>
                 <button class="jk-certificate-card" type="button" data-scroll data-scroll-class="is-inview" data-scroll-reveal
@@ -296,7 +296,10 @@
         <p class="jk-certificate-dialog-description" id="jk-certificate-dialog-description" data-i18n="dialog_description">
             Preview the original certificate or download the PDF.
         </p>
-        <iframe class="jk-certificate-preview" title="Certificate PDF preview"></iframe>
+        <div class="jk-certificate-preview-frame">
+            <img class="jk-certificate-preview-fallback" src="" alt="">
+            <iframe class="jk-certificate-preview" title="Certificate PDF preview"></iframe>
+        </div>
         <div class="jk-certificate-dialog-actions">
             <a class="jk-certificate-download" href="#" download data-i18n="dialog_download">Download certificate</a>
             <a class="jk-certificate-open" href="#" target="_blank" rel="noopener noreferrer" data-i18n="dialog_open">Open PDF in new tab</a>
@@ -331,18 +334,26 @@
         if (certificateDialog) {
             const certificateTitle = certificateDialog.querySelector("#jk-certificate-dialog-title");
             const certificatePreview = certificateDialog.querySelector(".jk-certificate-preview");
+            const certificatePreviewFallback = certificateDialog.querySelector(".jk-certificate-preview-fallback");
             const certificateDownload = certificateDialog.querySelector(".jk-certificate-download");
             const certificateOpen = certificateDialog.querySelector(".jk-certificate-open");
 
             document.querySelectorAll(".jk-certificate-card").forEach((card) => {
                 card.addEventListener("click", () => {
                     const source = card.dataset.certificateSrc;
+                    const thumbnail = card.querySelector(".jk-certificate-thumbnail img");
                     certificateTitle.textContent = card.dataset.certificateTitle;
-                    certificatePreview.src = source;
+                    certificatePreviewFallback.src = thumbnail ? thumbnail.src : "";
+                    certificatePreviewFallback.alt = card.dataset.certificateTitle;
+                    certificatePreview.src = `${source}#toolbar=0&navpanes=0&view=FitH`;
                     certificateDownload.href = source;
                     certificateDownload.download = card.dataset.downloadName;
                     certificateOpen.href = source;
-                    certificateDialog.showModal();
+                    if (typeof certificateDialog.showModal === "function") {
+                        if (!certificateDialog.open) certificateDialog.showModal();
+                    } else {
+                        certificateDialog.setAttribute("open", "");
+                    }
                 });
             });
 
@@ -358,6 +369,7 @@
 
             certificateDialog.addEventListener("close", () => {
                 certificatePreview.removeAttribute("src");
+                certificatePreviewFallback.removeAttribute("src");
             });
         }
     </script>

@@ -1167,12 +1167,35 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
   line-height: 1.6;
 }
 
-.jk-certificate-preview {
-  display: block;
+.jk-certificate-preview-frame {
+  position: relative;
   width: 100%;
   height: min(64vh, 640px);
+  overflow: hidden;
   border: 1px solid rgba(244, 241, 234, 0.2);
   background: #FFFFFF;
+}
+
+.jk-certificate-preview-fallback,
+.jk-certificate-preview {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jk-certificate-preview-fallback {
+  z-index: 1;
+  padding: 12px;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+
+.jk-certificate-preview {
+  z-index: 2;
+  border: 0;
+  background: transparent;
 }
 
 .jk-certificate-dialog-actions {
