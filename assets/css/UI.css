@@ -346,6 +346,11 @@ button {
 
 @media (max-width:1024px)
 {
+    body.jk-mobile-menu-open
+    {
+        overflow: hidden;
+        touch-action: none;
+    }
 
     .navlinks
     {

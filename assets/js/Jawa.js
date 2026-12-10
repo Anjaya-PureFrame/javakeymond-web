@@ -104,13 +104,41 @@ const navLinks = document.querySelector(".nav-links");
 const socialLinks = document.querySelector(".social-links");
 
 if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", () => {
-        menuBtn.classList.toggle("active");
-        navLinks.classList.toggle("active");
-        const isMenuOpen = menuBtn.classList.contains("active");
-        menuBtn.setAttribute("aria-expanded", isMenuOpen);
+    const preventMenuScroll = (event) => event.preventDefault();
+
+    const setMobileScrollLock = (isOpen) => {
+        const shouldLock = isOpen && window.matchMedia("(max-width: 1024px)").matches;
+        document.body.classList.toggle("jk-mobile-menu-open", shouldLock);
+
+        if (shouldLock) {
+            document.addEventListener("touchmove", preventMenuScroll, { passive: false });
+        } else {
+            document.removeEventListener("touchmove", preventMenuScroll);
+        }
+    };
+
+    const closeMenu = () => {
+        menuBtn.classList.remove("active");
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        setMobileScrollLock(false);
         if (socialLinks) {
-            socialLinks.classList.toggle("is-visible", isMenuOpen);
+            socialLinks.classList.remove("is-visible");
+        }
+    };
+
+    menuBtn.addEventListener("click", () => {
+        if (menuBtn.classList.contains("active")) {
+            closeMenu();
+            return;
+        }
+
+        menuBtn.classList.add("active");
+        navLinks.classList.add("active");
+        menuBtn.setAttribute("aria-expanded", "true");
+        setMobileScrollLock(true);
+        if (socialLinks) {
+            socialLinks.classList.add("is-visible");
         }
     });
 }
