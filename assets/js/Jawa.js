@@ -41,6 +41,8 @@ if (snowCanvas) {
         let snowHeight = 0;
         let snowScale = 1;
         let snowflakes = [];
+        let snowIsVisible = true;
+        let snowAnimationFrame = null;
 
         function resizeSnowfall() {
             const bounds = snowBanner
@@ -71,6 +73,9 @@ if (snowCanvas) {
         }
 
         function renderSnowfall() {
+            snowAnimationFrame = null;
+            if (document.hidden || !snowIsVisible) return;
+
             snowContext.clearRect(0, 0, snowWidth, snowHeight);
 
             snowflakes.forEach((flake) => {
@@ -90,12 +95,35 @@ if (snowCanvas) {
                 snowContext.fill();
             });
 
-            requestAnimationFrame(renderSnowfall);
+            if (!prefersReducedMotion) {
+                snowAnimationFrame = requestAnimationFrame(renderSnowfall);
+            }
+        }
+
+        function updateSnowfallAnimation() {
+            const shouldRender = snowIsVisible && !document.hidden;
+
+            if (shouldRender && snowAnimationFrame === null) {
+                snowAnimationFrame = requestAnimationFrame(renderSnowfall);
+            } else if (!shouldRender && snowAnimationFrame !== null) {
+                cancelAnimationFrame(snowAnimationFrame);
+                snowAnimationFrame = null;
+            }
+        }
+
+        if ("IntersectionObserver" in window && snowBanner) {
+            snowIsVisible = false;
+            const snowVisibilityObserver = new window.IntersectionObserver((entries) => {
+                snowIsVisible = entries.some((entry) => entry.isIntersecting);
+                updateSnowfallAnimation();
+            });
+            snowVisibilityObserver.observe(snowBanner);
         }
 
         resizeSnowfall();
-        window.addEventListener("resize", resizeSnowfall);
-        renderSnowfall();
+        window.addEventListener("resize", resizeSnowfall, { passive: true });
+        document.addEventListener("visibilitychange", updateSnowfallAnimation);
+        updateSnowfallAnimation();
     }
 }
 
