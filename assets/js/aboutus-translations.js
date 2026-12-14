@@ -11,7 +11,7 @@ const aboutUsTranslations = {
         keymond_alt: "Keymond, pengembang utama",
         keymond_logo: "Logo Keymond",
         aruna_alt: "Aruna, seniman visual",
-        build_moment: "Momen hangat dalam proses membangun situs web",
+        build_moment: "Potret dimana semuanya dimulai",
         footer_tagline: "Sistem Arsip Java Keymond - Selalu Tangguh"
     },
     en: {
