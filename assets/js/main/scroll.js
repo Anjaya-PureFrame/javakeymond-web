@@ -5,7 +5,7 @@ if (typeof window.LocomotiveScroll === "function") {
                         duration: 1.2,
                         easing: (t) => 1 - Math.pow(1 - t, 3)
                     },
-                    lerp: 0.08,
+                    lerp: 0.12,
                     respectReducedMotion: true
                 },
                 enableTouchSpeed: false

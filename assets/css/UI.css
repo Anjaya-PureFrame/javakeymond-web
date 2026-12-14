@@ -1412,11 +1412,13 @@ body.jk-main-page.locomotive-ready [data-scroll-reveal].is-inview {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   body.jk-main-page {
     background-attachment: scroll;
   }
+}
 
+@media (max-width: 680px) {
   .navbar-main {
     width: calc(100% - 32px);
     min-height: 72px;
