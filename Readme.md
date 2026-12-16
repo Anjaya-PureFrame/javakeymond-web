@@ -1,6 +1,6 @@
 OFFICIAL WEB RESMI JAVA KEYMOND V.1.0.1 [LATEST UPDATE]
 
-## [JAVA KEYMOND WEBSITE UPDATE - 2026-12-15]
+## JAVA KEYMOND WEBSITE UPDATE // 2026-12-15
 
 [+] **Performance Optimization:** Optimized overall website size and load speed, making it over **81% lighter** than the previous version.
 [o] **Code Refactoring:** Restructured and cleaned up scripts for better execution efficiency.
