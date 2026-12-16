@@ -10,8 +10,7 @@ OFFICIAL WEB RESMI JAVA KEYMOND V.1.0.1 [LATEST UPDATE]
 [o] **General Fixes:** Resolved various minor bugs across several pages.
 
 
-===================================================================================
-Web ini resmi di bangun dan dibuat pada 07/12/2026
+= Web ini resmi di bangun dan dibuat pada 07/12/2026 =
 
 PANDUAN INSTALASI REPOSITORI WEBSITE RESMI JAVA KEYMOND
 
